@@ -3,7 +3,7 @@
   "title": "두 사람의 크리스마스 원정",
   "sub": "한국인 인스타 후기로 다시 짠, 프라하에서 부다페스트까지 8박 9일 신혼여행",
   "start": "2026-12-12",
-  "updated": "2026-12-06T16:11:48.223Z",
+  "updated": "2026-12-06T16:12:40.100Z",
   "gmapsKey": "AIzaSyDkrME_VMaxxKW9070ifibnAllLHhAeSjU",
   "gmlist": "https://maps.app.goo.gl/zpm915TmjHoSmVdM8",
   "vault": {
@@ -1600,7 +1600,7 @@
   {
    "id": "ddltol9",
    "name": "할슈타트 -> 빈 기차",
-   "cat": "기타",
+   "cat": "교통",
    "status": "결제완료",
    "krw": 126455,
    "note": "€85.8, OBB"
@@ -1608,7 +1608,7 @@
   {
    "id": "ufk7u89",
    "name": "빈 -> 부다페스트 기차",
-   "cat": "기타",
+   "cat": "교통",
    "status": "결제완료",
    "krw": 67216,
    "note": "€45.4, RegioJet"
