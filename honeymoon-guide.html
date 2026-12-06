@@ -190,7 +190,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;col
 .st-결제완료{color:var(--pine);background:var(--pine-soft)}.st-예상{color:var(--gold);background:var(--gold-soft)}
 
 /* 점검·꿀팁 */
-.map-box{position:relative;height:min(62vh,540px);border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:#eef1f4;margin:10px 0 14px}.map-box iframe,#gmap{width:100%;height:100%;border:0;display:block}.map-msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:16px;text-align:center;color:var(--muted);font-size:14px}.map-note{margin:-4px 0 12px;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.map-search{margin:10px 0 0}.map-search gmp-place-autocomplete{width:100%;display:block}.map-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.map-row{display:flex;align-items:center;gap:4px;border:1px solid var(--hair);border-radius:12px;background:#fff;padding-right:6px}.map-item{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:10px 12px;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:12px}.map-item[disabled]{cursor:default;opacity:.6}.map-row:has(.map-item[aria-pressed="true"]){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.map-item span{min-width:0}.map-item b{display:block;font-weight:600;font-size:14px;overflow-wrap:anywhere}.map-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.map-acts{display:flex;gap:2px;flex:none}.map-dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;margin-right:6px;vertical-align:-1px}.map-item .map-dot{margin-right:0}.map-info{max-width:240px;font:13px/1.5 system-ui,-apple-system,sans-serif;color:#222}.map-info b{display:block;font-size:14px}.map-info small{color:#666}.map-info p{margin:6px 0}.map-info a{color:#1a5fd0;font-weight:600}
+.map-box{position:relative;height:min(62vh,540px);border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:#eef1f4;margin:10px 0 14px}.map-box iframe,#gmap{width:100%;height:100%;border:0;display:block}.map-msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:16px;text-align:center;color:var(--muted);font-size:14px}.map-btns{display:flex;gap:6px;flex-wrap:wrap}.map-note{margin:-4px 0 12px;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.map-search{margin:10px 0 0}.map-search gmp-place-autocomplete{width:100%;display:block}.map-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.map-row{display:flex;align-items:center;gap:4px;border:1px solid var(--hair);border-radius:12px;background:#fff;padding-right:6px}.map-item{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:10px 12px;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:12px}.map-item[disabled]{cursor:default;opacity:.6}.map-row:has(.map-item[aria-pressed="true"]){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.map-item span{min-width:0}.map-item b{display:block;font-weight:600;font-size:14px;overflow-wrap:anywhere}.map-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.map-acts{display:flex;gap:2px;flex:none}.map-dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;margin-right:6px;vertical-align:-1px}.map-item .map-dot{margin-right:0}.map-info{max-width:240px;font:13px/1.5 system-ui,-apple-system,sans-serif;color:#222}.map-info b{display:block;font-size:14px}.map-info small{color:#666}.map-info p{margin:6px 0}.map-info a{color:#1a5fd0;font-weight:600}
 .sev-수정{color:#fff;background:var(--red)}.sev-보완{color:var(--gold);background:var(--gold-soft)}.sev-확인{color:var(--pine);background:var(--pine-soft)}
 .fix-body{white-space:pre-line}
 .g-toc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -881,6 +881,7 @@ document.addEventListener("click",function(e){
   else if(a==="ck"){tickStop(b.getAttribute("data-key"))}
   else if(a==="lock"){locked=!locked;try{localStorage.setItem("hm-lock",locked?"1":"")}catch(e2){}pendingDel=null;render();toast(locked?"읽기 모드예요. 실수로 고칠 일이 없어요":"편집 모드예요. 글자를 누르면 바로 고쳐져요")}
   else if(a==="mapkey"){mapKeyForm()}
+  else if(a==="kml"){exportKML()}
   else if(a==="georetry"){gTried={};gFail={};gLastErr="";if(window.google&&window.google.maps)geocodeMissing(window.google.maps,true)}
   else if(a==="mapsel"){var mk=b.getAttribute("data-key");mapSel=mk;if(gmap&&gMarkers[mk]){document.querySelectorAll(".map-item").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-key")===mk))});var pt=mapPoints().find(function(p){return p.col+":"+p.id===mk});gmap.panTo({lat:pt.lat,lng:pt.lng});if(gmap.getZoom()<14)gmap.setZoom(15);openInfo(pt,gMarkers[mk]);var gb=$("#gmap-slot");if(gb)gb.scrollIntoView({behavior:"smooth",block:"nearest"})}else{render();var fb=$(".map-box");if(fb)fb.scrollIntoView({behavior:"smooth",block:"nearest"})}}
   else if(a==="copyaddr"){var ad=b.getAttribute("data-addr");try{navigator.clipboard.writeText(ad).then(function(){toast("주소를 복사했어요")},function(){toast(ad)})}catch(e4){toast(ad)}}
@@ -1034,7 +1035,7 @@ function embedSrc(p){
 }
 function renderMapTab(){
   var keyed=GH&&mapKey()&&!gFailed;
-  var btn=GH?'<button class="btn sm ghost" type="button" data-act="mapkey">'+(mapKey()?"지도 설정":"핀 한 번에 보기")+'</button>':"";
+  var btn=GH?'<span class="map-btns"><button class="btn sm ghost" type="button" data-act="kml" title="구글 내 지도(My Maps)에 넣을 파일">KML 내보내기</button><button class="btn sm ghost" type="button" data-act="mapkey">'+(mapKey()?"지도 설정":"핀 한 번에 보기")+'</button></span>':"";
   var h=top(keyed?"숙소와 장소·맛집 탭에 저장한 곳이 핀으로 떠요. 핀이나 목록을 누르면 자세히 보여요. 편집 모드에서는 위 검색창으로 구글 지도의 장소를 바로 추가할 수 있어요."
     :GH?"목록에서 장소를 누르면 구글 지도가 그곳을 보여 줘요. 모든 곳을 핀으로 한 번에 보려면 '핀 한 번에 보기'를 눌러 구글 지도 키를 넣어 주세요."
     :"claude.ai 화면에서는 구글 지도를 안에 넣을 수 없어서, 장소마다 구글 지도로 여는 링크를 달았어요. 지도는 GitHub 사이트에서 보여요.",btn);
@@ -1182,6 +1183,47 @@ function mapKeyForm(){
     if(v&&v!==cur){gFailed=false;if(gReady){if(dirty)toast("저장하기를 누른 뒤 새로고침하면 새 키가 적용돼요");else location.reload()}else render()}});
 }
 
+/* ---------- KML 내보내기 (구글 내 지도용) ---------- */
+function xmlEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]})}
+function kmlColor(hex){var h=hex.replace("#","");return "ff"+h.slice(4,6)+h.slice(2,4)+h.slice(0,2)}
+function buildKML(P){
+  var kinds=["숙소","관광","식당","맥주","카페","온천","체험","교통"];
+  var title="12월 신혼여행"+(city?" - "+city:"")+(kindF?" - "+kindF:"");
+  var x='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document>\n<name>'+xmlEsc(title)+'</name>\n';
+  kinds.forEach(function(k,i){x+='<Style id="k'+i+'"><IconStyle><color>'+kmlColor(KCOL[k]||"#888888")+'</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>\n'});
+  kinds.forEach(function(k,i){
+    var L=P.filter(function(p){return p.kind===k});if(!L.length)return;
+    x+='<Folder><name>'+xmlEsc(k)+'</name>\n';
+    L.forEach(function(p){
+      var desc=[p.city+" · "+p.kind+(p.verdict?" · "+p.verdict:""),p.note||"",gLink(p)].filter(Boolean).join("\n");
+      x+='<Placemark><name>'+xmlEsc(p.name)+'</name><styleUrl>#k'+i+'</styleUrl><description>'+xmlEsc(desc)+'</description>'+
+        '<ExtendedData><Data name="종류"><value>'+xmlEsc(p.kind)+'</value></Data><Data name="도시"><value>'+xmlEsc(p.city)+'</value></Data><Data name="판정"><value>'+xmlEsc(p.verdict||"")+'</value></Data><Data name="링크"><value>'+xmlEsc(gLink(p))+'</value></Data></ExtendedData>'+
+        '<Point><coordinates>'+p.lng+','+p.lat+',0</coordinates></Point></Placemark>\n';
+    });
+    x+='</Folder>\n';
+  });
+  return x+'</Document>\n</kml>\n';
+}
+function exportKML(){
+  var all=mapFiltered(),P=all.filter(hasGeo),skip=all.length-P.length;
+  if(!P.length){toast("좌표가 있는 장소가 없어서 내보낼 게 없어요");return}
+  var CS={"프라하":"prague","드레스덴":"dresden","체스키크룸로프":"cesky-krumlov","할슈타트":"hallstatt","빈":"vienna","부다페스트":"budapest"};
+  var name="honeymoon-map"+(city?"-"+(CS[city]||"city"):"")+(kindF?"-"+(["숙소","관광","식당","맥주","카페","온천","체험","교통"].indexOf(kindF)+1||"x"):"")+".kml";
+  var blob=new Blob([buildKML(P)],{type:"application/vnd.google-earth.kml+xml"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+  kmlHelp(P.length,skip,name);
+}
+function kmlHelp(n,skip,name){
+  closeForm();
+  var f='<div class="modal" id="modal"><div class="win" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="win-h" id="mt">KML 파일을 받았어요</div><div class="win-b" style="overflow:auto">'+
+    '<p style="margin:0 0 12px;line-height:1.6"><b>'+esc(name)+'</b>에 '+n+'곳을 담았어요.'+(skip?' 좌표가 없는 '+skip+'곳은 빠졌어요.':'')+'</p>'+
+    '<ol style="margin:0 0 12px;padding-left:20px;line-height:1.7"><li>컴퓨터에서 <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">구글 내 지도(My Maps)</a>를 열고 <b>새 지도 만들기</b>를 눌러요.</li><li>왼쪽 레이어의 <b>가져오기</b>를 누르고 받은 KML 파일을 올려요.</li><li>색을 종류별로 나누려면 레이어의 <b>스타일(페인트통)</b> → <b>데이터 열로 스타일 지정: 종류</b>를 골라요.</li><li>휴대폰에서는 이 내 지도의 공유 링크를 열어서 봐요. 구글 지도 앱의 <b>저장됨</b>에 <b>지도</b> 항목이 보이면 거기서도 열 수 있어요.</li></ol>'+
+    '<p style="margin:0 0 12px;line-height:1.6;color:var(--muted);font-size:13.5px">사이트와 실시간으로 이어지지는 않아요. 장소를 바꾼 뒤에는 다시 내보내서 새 레이어로 가져오세요.</p>'+
+    '<div class="form-act"><button class="btn red" type="button" data-act="close">확인</button></div></div></div></div>';
+  document.body.insertAdjacentHTML("beforeend",f);
+}
+
 /* ---------- GitHub 저장 (github.io에서 열었을 때) ---------- */
 var GH=/\.github\.io$/i.test(location.hostname);
 var GH_API="https://api.github.com/repos/MoonClipse-T/honeymoon-guide/contents/src/data.json";
@@ -1206,6 +1248,7 @@ function ghTokenForm(after){
   var f='<div class="modal" id="modal"><div class="win" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="win-h" id="mt">GitHub에 저장하기</div><div class="win-b" style="overflow:auto"><form id="tf">'+
     '<p style="margin:0 0 12px;line-height:1.6">이 사이트는 GitHub 저장소(MoonClipse-T/honeymoon-guide)에 바로 저장해요. 처음 한 번만 <b>GitHub 토큰</b>을 넣어 주세요. 토큰은 이 기기 브라우저에만 남아요.</p>'+
     '<ol style="margin:0 0 12px;padding-left:20px;line-height:1.7"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 열어요 (Fine-grained token).</li><li>Repository access → <b>Only select repositories</b> → honeymoon-guide</li><li>Permissions → Repository → <b>Contents: Read and write</b></li><li>만든 토큰(github_pat_…)을 아래에 붙여 넣어요.</li></ol>'+
+    '<p style="margin:0 0 12px;line-height:1.6;font-size:13.5px;color:var(--muted)"><b>함께 짜는 분이라면:</b> 위 토큰은 저장소 주인(MoonClipse-T) 계정에서 만들어야 해요. 다른 계정으로 만든 Fine-grained 토큰은 이 저장소에 쓸 수 없어요. 주인이 만든 토큰을 메신저로 받아 붙여 넣으세요.</p>'+
     '<label class="fld" for="tk">토큰<input id="tk" name="tk" type="password" autocomplete="off" placeholder="'+(has?"저장된 토큰이 있어요 (바꾸려면 새로 입력)":"github_pat_…")+'"></label>'+
     '<div class="form-act">'+(has?'<button class="btn ghost" type="button" id="tk-del">토큰 지우기</button>':'')+'<button class="btn ghost" type="button" data-act="close">취소</button><button class="btn red" type="submit">저장하고 계속</button></div></form></div></div></div>';
   document.body.insertAdjacentHTML("beforeend",f);$("#tk").focus();
@@ -1224,7 +1267,7 @@ function ghSave(prev){
     if(r.ok)return r.json().then(function(j){ghSha=j.content&&j.content.sha;BASE=clone(S);dirty=0;pendingDel=null;lsSet(null);render();refreshSaveBar();toast("GitHub에 저장했어요. 다른 기기에서는 새로고침하면 보여요")});
     S.meta.updated=prev;keep();
     if(r.status===401){try{localStorage.removeItem(GH_TK)}catch(e){}toast("토큰이 맞지 않거나 만료됐어요. 다시 넣어 주세요");ghTokenForm(function(){save()})}
-    else if(r.status===403||r.status===404){toast("이 토큰에는 저장 권한이 없어요 (Contents: Read and write 필요)")}
+    else if(r.status===403||r.status===404){try{localStorage.removeItem(GH_TK)}catch(e){}toast("이 토큰으로는 이 저장소에 저장할 수 없어요. 주인 계정에서 만든 토큰(Contents: Read and write)을 넣어 주세요");ghTokenForm(function(){save()})}
     else if(r.status===409||r.status===422){toast("다른 기기에서 먼저 저장했어요. 새로고침하면 수정본을 다시 불러올 수 있어요")}
     else toast("저장하지 못했어요 ("+r.status+"). 잠시 뒤 다시 눌러 주세요");
   }).catch(function(){ghBusy=false;S.meta.updated=prev;keep();toast("인터넷 연결을 확인하고 다시 눌러 주세요")});
