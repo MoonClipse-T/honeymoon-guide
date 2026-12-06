@@ -1442,7 +1442,7 @@ function textToB64(s){var u=new TextEncoder().encode(s),bin="";for(var i=0;i<u.l
 function ghLoad(){
   return fetch(GH_API+"?ref=main&t="+Date.now(),{headers:ghHeaders(),cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
     ghSha=j.sha;var remote=JSON.parse(b64ToText(j.content));
-    if(remote.meta&&remote.meta.updated!==BASE.meta.updated&&!dirty){
+    if(remote.meta&&!dirty&&JSON.stringify(remote)!==JSON.stringify(BASE)){
       BASE=remote;S=clone(BASE);S.checks=S.checks||{};S.stays=S.stays||[];migrateItems(S);
       var dr=lsGet();if(dr&&dr.pending&&dr.pending===S.meta.updated)lsSet(null);
       render();
