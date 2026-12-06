@@ -190,6 +190,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;col
 .st-결제완료{color:var(--pine);background:var(--pine-soft)}.st-예상{color:var(--gold);background:var(--gold-soft)}
 
 /* 점검·꿀팁 */
+.map-box{position:relative;height:min(62vh,540px);border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:#eef1f4;margin:10px 0 14px}.map-box iframe,#gmap{width:100%;height:100%;border:0;display:block}.map-msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:16px;text-align:center;color:var(--muted);font-size:14px}.map-search{margin:10px 0 0}.map-search gmp-place-autocomplete{width:100%;display:block}.map-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.map-row{display:flex;align-items:center;gap:4px;border:1px solid var(--hair);border-radius:12px;background:#fff;padding-right:6px}.map-item{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:10px 12px;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:12px}.map-item[disabled]{cursor:default;opacity:.6}.map-row:has(.map-item[aria-pressed="true"]){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.map-item span{min-width:0}.map-item b{display:block;font-weight:600;font-size:14px;overflow-wrap:anywhere}.map-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.map-acts{display:flex;gap:2px;flex:none}.map-dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;margin-right:6px;vertical-align:-1px}.map-item .map-dot{margin-right:0}.map-info{max-width:240px;font:13px/1.5 system-ui,-apple-system,sans-serif;color:#222}.map-info b{display:block;font-size:14px}.map-info small{color:#666}.map-info p{margin:6px 0}.map-info a{color:#1a5fd0;font-weight:600}
 .sev-수정{color:#fff;background:var(--red)}.sev-보완{color:var(--gold);background:var(--gold-soft)}.sev-확인{color:var(--pine);background:var(--pine-soft)}
 .fix-body{white-space:pre-line}
 .g-toc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -407,7 +408,7 @@ var NODES=[
   {city:"부다페스트",label:"부다페스트",date:"12.16–19",fx:.9}
 ];
 var TABS=[
-  {k:"days",l:"일정"},{k:"stays",l:"숙소"},{k:"guide",l:"여행 준비 A–Z"},{k:"quests",l:"예약 퀘스트"},{k:"places",l:"장소·맛집"},{k:"tours",l:"투어·여행사"},
+  {k:"days",l:"일정"},{k:"stays",l:"숙소"},{k:"map",l:"지도"},{k:"guide",l:"여행 준비 A–Z"},{k:"quests",l:"예약 퀘스트"},{k:"places",l:"장소·맛집"},{k:"tours",l:"투어·여행사"},
   {k:"tips",l:"현지 꿀팁"},{k:"budget",l:"예산"},{k:"fixes",l:"점검"}
 ];
 var SEL_CITY=CITIES.concat(["공통"]);
@@ -415,11 +416,11 @@ var GUIDE_CATS=["출국 전","돈·카드","통신·앱","교통: 프라하","�
 var SCHEMA={
   days:[{k:"date",l:"날짜",t:"date"},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"title",l:"제목",t:"text"},{k:"stay",l:"숙소",t:"text"},{k:"alert",l:"주의 메모",t:"text"},{k:"items",l:"시간표 (한 줄에 하나씩, 시각 | 내용)",t:"lines"}],
   quests:[{k:"text",l:"할 일",t:"text"},{k:"due",l:"마감일",t:"date"},{k:"prio",l:"중요도",t:"select",o:["긴급","보통","선택"]},{k:"note",l:"메모",t:"textarea"},{k:"url",l:"링크",t:"url"}],
-  places:[{k:"name",l:"이름",t:"text"},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"kind",l:"종류",t:"select",o:["관광","식당","맥주","카페","온천","체험","교통"]},{k:"verdict",l:"판정",t:"select",o:["필수","추천","선택","기념일","패스"]},{k:"note",l:"메모",t:"textarea"},{k:"url",l:"링크",t:"url"}],
+  places:[{k:"name",l:"이름",t:"text"},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"kind",l:"종류",t:"select",o:["관광","식당","맥주","카페","온천","체험","교통"]},{k:"verdict",l:"판정",t:"select",o:["필수","추천","선택","기념일","패스"]},{k:"note",l:"메모",t:"textarea"},{k:"url",l:"링크",t:"url"},{k:"q",l:"지도 검색어 (장소 이름, 주소)",t:"text"},{k:"geo",l:"좌표 (위도, 경도 또는 구글 지도 링크). 비우면 검색어로 찾아요",t:"geo"}],
   tours:[{k:"name",l:"업체·상품",t:"text"},{k:"cat",l:"분류",t:"select",o:["한국 플랫폼","한인 투어사","글로벌 플랫폼","현지 업체","허니문 패키지"]},{k:"pick",l:"판정",t:"select",o:["1순위","대안","참고","비추천"]},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"leg",l:"구간·용도",t:"text"},{k:"price",l:"가격",t:"text"},{k:"drop",l:"할슈타트 하차",t:"text"},{k:"ko",l:"한국어",t:"text"},{k:"rating",l:"평점·후기",t:"text"},{k:"cancel",l:"취소 규정",t:"text"},{k:"note",l:"메모",t:"textarea"},{k:"url",l:"링크",t:"url"}],
   tips:[{k:"src",l:"출처 종류",t:"select",o:["유튜브","인스타그램","블로그","커뮤니티"]},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"title",l:"제목",t:"text"},{k:"body",l:"내용",t:"textarea"},{k:"url",l:"링크",t:"url"}],
   guide:[{k:"cat",l:"분류",t:"select",o:GUIDE_CATS},{k:"title",l:"제목",t:"text"},{k:"body",l:"내용",t:"textarea"},{k:"links",l:"참고한 사이트 (한 줄에 하나씩, 이름 | 주소)",t:"links"}],
-  stays:[{k:"name",l:"숙소 이름",t:"text"},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"nights",l:"묵는 날",t:"text"},{k:"addr",l:"정확한 주소",t:"text"},{k:"ko",l:"한글 주소",t:"text"},{k:"checkin",l:"체크인·아웃",t:"text"},{k:"phone",l:"전화",t:"text"},{k:"access",l:"가는 법",t:"textarea"},{k:"note",l:"메모",t:"textarea"},{k:"map",l:"지도 링크",t:"url"},{k:"url",l:"예약 페이지",t:"url"}],
+  stays:[{k:"name",l:"숙소 이름",t:"text"},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"nights",l:"묵는 날",t:"text"},{k:"addr",l:"정확한 주소",t:"text"},{k:"ko",l:"한글 주소",t:"text"},{k:"checkin",l:"체크인·아웃",t:"text"},{k:"phone",l:"전화",t:"text"},{k:"access",l:"가는 법",t:"textarea"},{k:"note",l:"메모",t:"textarea"},{k:"geo",l:"좌표 (위도, 경도 또는 구글 지도 링크)",t:"geo"},{k:"map",l:"지도 링크",t:"url"},{k:"url",l:"예약 페이지",t:"url"}],
   fixes:[{k:"sev",l:"구분",t:"select",o:["수정","보완","확인"]},{k:"title",l:"제목",t:"text"},{k:"body",l:"내용",t:"textarea"},{k:"url",l:"근거 링크",t:"url"}],
   budget:[{k:"name",l:"항목",t:"text"},{k:"cat",l:"분류",t:"select",o:["항공","숙소","교통","투어·입장","식사","기타"]},{k:"status",l:"상태",t:"select",o:["결제완료","예상"]},{k:"krw",l:"금액(원)",t:"number"},{k:"note",l:"메모",t:"text"}]
 };
@@ -454,7 +455,7 @@ function match(o){
   if(city&&(tab!=="budget"&&tab!=="fixes"&&tab!=="stays"&&tab!=="quests"&&tab!=="guide")){var c=o.city||"";if(c!==city&&hay(o).indexOf(city.toLowerCase())<0)return false}
   return true;
 }
-function countFor(k){var list=S[k]||[];var saved=tab;tab=k;var n=list.filter(match).length;tab=saved;return n}
+function countFor(k){var list=k==="map"?mapPoints().map(function(p){return p.src}):(S[k]||[]);var saved=tab;tab=k;var n=list.filter(match).length;tab=saved;return n}
 
 /* ---------- 렌더 ---------- */
 function render(){
@@ -497,6 +498,7 @@ function render(){
   app.className=locked?"locked":"unlocked";
   initSort();
   focusPending();
+  mapAfter();
   drawSceneSoon();
   window.scrollTo(0,scrollY);
   var strip=$("#ql-days"),sel=strip&&strip.querySelector('[aria-pressed="true"]');
@@ -509,6 +511,7 @@ function dueWord(s){var n=dDiff(s);if(n==null)return "";if(n<0)return " (지남 
 
 /* ---------- 바로 편집 조각 ---------- */
 var IC={
+  pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   grip:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g fill="currentColor"><circle cx="4.5" cy="3" r="1.3"/><circle cx="9.5" cy="3" r="1.3"/><circle cx="4.5" cy="7" r="1.3"/><circle cx="9.5" cy="7" r="1.3"/><circle cx="4.5" cy="11" r="1.3"/><circle cx="9.5" cy="11" r="1.3"/></g></svg>',
   pen:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
   x:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -668,6 +671,7 @@ function renderTab(){
     });
     return hg;
   }
+  if(tab==="map")return renderMapTab();
   if(tab==="stays"){
     var hs=top("예약한 숙소 3곳의 정확한 주소예요. 택시·Bolt 기사에게는 주소 줄을 그대로 보여 주거나 지도 버튼을 누르세요.","");
     if(!L.length&&locked)return hs+empty();
@@ -761,6 +765,7 @@ var DEF={city:function(){return city||"공통"},kind:function(){return kindF||"�
 function addItem(col,cat){
   var o={id:uid()};
   (SCHEMA[col]||[]).forEach(function(s){
+    if(s.t==="geo")return;
     var v=DEF[s.k];
     if(s.k==="cat")v=cat||(DEF.cat[col]||"");
     if(typeof v==="function")v=v();
@@ -810,6 +815,7 @@ function openForm(col,id){
     var v=o[s.k];var nm='f_'+s.k;
     f+='<label class="fld" for="'+nm+'">'+esc(s.l);
     if(s.t==="select"){f+='<select id="'+nm+'" name="'+s.k+'">';s.o.forEach(function(x){f+='<option'+(v===x?" selected":"")+'>'+esc(x)+'</option>'});f+='</select>'}
+    else if(s.t==="geo")f+='<input id="'+nm+'" name="'+s.k+'" type="text" inputmode="text" placeholder="예) 50.0865, 14.4114 또는 구글 지도 공유 링크" value="'+esc(hasGeo(o)?o.lat+", "+o.lng:"")+'">';
     else if(s.t==="textarea")f+='<textarea id="'+nm+'" name="'+s.k+'">'+esc(v)+'</textarea>';
     else if(s.t==="lines")f+='<textarea class="lines" id="'+nm+'" name="'+s.k+'">'+esc((v||[]).map(function(it){return it[0]+" | "+it[1]}).join("\n"))+'</textarea>';
     else if(s.t==="links")f+='<textarea class="lines" id="'+nm+'" name="'+s.k+'" placeholder="예) 프라하 교통 공식 | https://pid.cz/en/">'+esc((v||[]).map(function(a){return a.t+" | "+a.u}).join("\n"))+'</textarea>';
@@ -826,6 +832,7 @@ function openForm(col,id){
       var v=fd.get(s.k)||"";
       if(s.t==="links"){n[s.k]=String(v).split("\n").map(function(l){return l.trim()}).filter(Boolean).map(function(l){var k=l.lastIndexOf("|");var u=(k<0?l:l.slice(k+1)).trim(),tt=k<0?"":l.slice(0,k).trim();if(!/^https?:\/\//i.test(u))u="https://"+u.replace(/^\/+/,"");return {t:tt||u.replace(/^https?:\/\/(www\.)?/,"").split("/")[0],u:u}});return}
       if(s.t==="lines"){var old=(o.items||[]);n[s.k]=String(v).split("\n").map(function(l){return l.trim()}).filter(Boolean).map(function(l,i){var k=l.indexOf("|");var tm=k<0?"":l.slice(0,k).trim(),tx=k<0?l:l.slice(k+1).trim();return [tm,tx,(old[i]&&old[i][2])||uid()]})}
+      else if(s.t==="geo"){var g=parseGeo(v);if(g){n.lat=g.lat;n.lng=g.lng}else{delete n.lat;delete n.lng;if(String(v).trim())toast("좌표를 읽지 못했어요. 위도, 경도 숫자나 @가 들어간 구글 지도 링크를 넣어 주세요")}delete n.geo}
       else if(s.t==="number")n[s.k]=+v||0;
       else n[s.k]=String(v).trim();
     });
@@ -873,6 +880,8 @@ document.addEventListener("click",function(e){
   if(a==="day"){var id=b.getAttribute("data-id");if(id&&id!==curDay){curDay=id;dayEnter=true;render()}}
   else if(a==="ck"){tickStop(b.getAttribute("data-key"))}
   else if(a==="lock"){locked=!locked;try{localStorage.setItem("hm-lock",locked?"1":"")}catch(e2){}pendingDel=null;render();toast(locked?"읽기 모드예요. 실수로 고칠 일이 없어요":"편집 모드예요. 글자를 누르면 바로 고쳐져요")}
+  else if(a==="mapkey"){mapKeyForm()}
+  else if(a==="mapsel"){var mk=b.getAttribute("data-key");mapSel=mk;if(gmap&&gMarkers[mk]){document.querySelectorAll(".map-item").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-key")===mk))});var pt=mapPoints().find(function(p){return p.col+":"+p.id===mk});gmap.panTo({lat:pt.lat,lng:pt.lng});if(gmap.getZoom()<14)gmap.setZoom(15);openInfo(pt,gMarkers[mk]);var gb=$("#gmap-slot");if(gb)gb.scrollIntoView({behavior:"smooth",block:"nearest"})}else{render();var fb=$(".map-box");if(fb)fb.scrollIntoView({behavior:"smooth",block:"nearest"})}}
   else if(a==="copyaddr"){var ad=b.getAttribute("data-addr");try{navigator.clipboard.writeText(ad).then(function(){toast("주소를 복사했어요")},function(){toast(ad)})}catch(e4){toast(ad)}}
   else if(a==="hint-x"){try{localStorage.setItem("hm-hint","1")}catch(e3){}var hh=$(".hint");if(hh)hh.remove()}
   else if(a==="open"){openForm(b.getAttribute("data-col"),b.getAttribute("data-id"))}
@@ -991,6 +1000,163 @@ function frame(t){
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});
 var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(buildScene,150)});
+
+/* ---------- 지도 (구글 지도) ---------- */
+var MAP_KEY_LS="hm-gmaps-key",mapSel="",mapEl=null,acEl=null,gmap=null,gInfo=null,gMarkers={},gReady=null,gFailed=false,gGeoBusy=false,gTried={};
+var KCOL={"숙소":"#d42a3c","관광":"#2e6fd8","식당":"#e07a12","맥주":"#b98a2e","카페":"#8a5a3c","온천":"#15a39c","체험":"#8a63d2","교통":"#5a6799"};
+var CITY_C={"프라하":[50.087,14.421],"드레스덴":[51.05,13.74],"체스키크룸로프":[48.811,14.315],"할슈타트":[47.562,13.649],"빈":[48.208,16.373],"부다페스트":[47.497,19.04]};
+function mapKey(){try{return localStorage.getItem(MAP_KEY_LS)||""}catch(e){return ""}}
+function hasGeo(o){return typeof o.lat==="number"&&typeof o.lng==="number"&&isFinite(o.lat)&&isFinite(o.lng)&&!(o.lat===0&&o.lng===0)}
+function parseGeo(s){
+  s=String(s||"").trim();if(!s)return null;
+  var m=/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(s)||/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(s)||/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/.exec(s);
+  if(!m)return null;var la=+m[1],ln=+m[2];
+  return (Math.abs(la)<=90&&Math.abs(ln)<=180)?{lat:+la.toFixed(6),lng:+ln.toFixed(6)}:null;
+}
+function nearestCity(la,ln){var best="공통",bd=1e9;Object.keys(CITY_C).forEach(function(c){var p=CITY_C[c],d=Math.pow(p[0]-la,2)+Math.pow((p[1]-ln)*Math.cos(la*Math.PI/180),2);if(d<bd){bd=d;best=c}});return Math.sqrt(bd)*111<60?best:"공통"}
+function mapPoints(){
+  var out=[];
+  (S.stays||[]).forEach(function(s){out.push({col:"stays",id:s.id,name:s.name,city:s.city,kind:"숙소",verdict:"",note:s.nights||"",q:s.addr||s.name,lat:s.lat,lng:s.lng,url:s.url,gurl:s.map,src:s})});
+  (S.places||[]).forEach(function(p){out.push({col:"places",id:p.id,name:p.name,city:p.city,kind:p.kind,verdict:p.verdict,note:p.note,q:p.q||"",lat:p.lat,lng:p.lng,url:p.url,gurl:p.gurl,src:p})});
+  return out;
+}
+function mapFiltered(){return mapPoints().filter(function(p){return match(p.src)&&(!kindF||p.kind===kindF)&&(!city||p.city===city)})}
+function canMap(p){return hasGeo(p)||!!p.q}
+function gLink(p){
+  if(p.gurl&&/^https:\/\/(www\.)?google\.[a-z.]+\/maps|^https:\/\/maps\.google\.|^https:\/\/maps\.app\.goo\.gl\//i.test(p.gurl))return p.gurl;
+  var qq=p.q?p.q:(hasGeo(p)?p.lat+","+p.lng:p.name);
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(qq);
+}
+function embedSrc(p){
+  var qq=p.q?p.q:(p.lat+","+p.lng);
+  return "https://maps.google.com/maps?q="+encodeURIComponent(qq)+"&z=16&hl=ko&output=embed";
+}
+function renderMapTab(){
+  var keyed=GH&&mapKey()&&!gFailed;
+  var btn=GH?'<button class="btn sm ghost" type="button" data-act="mapkey">'+(mapKey()?"지도 설정":"핀 한 번에 보기")+'</button>':"";
+  var h=top(keyed?"숙소와 장소·맛집 탭에 저장한 곳이 핀으로 떠요. 핀이나 목록을 누르면 자세히 보여요. 편집 모드에서는 위 검색창으로 구글 지도의 장소를 바로 추가할 수 있어요."
+    :GH?"목록에서 장소를 누르면 구글 지도가 그곳을 보여 줘요. 모든 곳을 핀으로 한 번에 보려면 '핀 한 번에 보기'를 눌러 구글 지도 키를 넣어 주세요."
+    :"claude.ai 화면에서는 구글 지도를 안에 넣을 수 없어서, 장소마다 구글 지도로 여는 링크를 달았어요. 지도는 GitHub 사이트에서 보여요.",btn);
+  var kinds=["숙소","관광","식당","맥주","카페","온천","체험"];
+  h+='<div class="kinds" role="group" aria-label="종류 거르기"><button class="chip" type="button" data-kind="" aria-pressed="'+(kindF==="")+'">전체</button>';
+  kinds.forEach(function(k){h+='<button class="chip" type="button" data-kind="'+k+'" aria-pressed="'+(kindF===k)+'"><i class="map-dot" style="background:'+KCOL[k]+'"></i>'+k+'</button>'});
+  h+='</div>';
+  var P=mapFiltered();
+  var onMap=P.filter(canMap);
+  if(!onMap.some(function(p){return p.col+":"+p.id===mapSel}))mapSel=onMap.length?onMap[0].col+":"+onMap[0].id:"";
+  var sel=onMap.find(function(p){return p.col+":"+p.id===mapSel});
+  if(keyed){
+    if(!locked)h+='<div class="map-search" id="ac-slot"></div>';
+    h+='<div class="map-box" id="gmap-slot"><p class="map-msg">구글 지도를 불러오는 중…</p></div>';
+  }else if(GH){
+    h+='<div class="map-box">'+(sel?'<iframe title="'+esc(sel.name)+' 구글 지도" src="'+esc(embedSrc(sel))+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>':'<p class="map-msg">지도에 띄울 장소가 없어요.</p>')+'</div>';
+  }
+  if(!P.length)return h+empty();
+  h+='<ul class="map-list">';
+  P.forEach(function(p){
+    var k=p.col+":"+p.id,ok=canMap(p);
+    h+='<li class="map-row"><button type="button" class="map-item" data-act="mapsel" data-key="'+esc(k)+'" aria-pressed="'+(k===mapSel)+'"'+(ok?'':' disabled')+'><i class="map-dot" style="background:'+(KCOL[p.kind]||"#888")+'"></i><span><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.kind)+(p.verdict?" · "+esc(p.verdict):"")+(ok?(keyed&&!hasGeo(p)?" · 위치 찾는 중":""):" · 위치 없음")+'</small></span></button>';
+    h+='<span class="map-acts">'+(ok?'<a class="ic" href="'+esc(gLink(p))+'" target="_blank" rel="noopener" aria-label="구글 지도에서 열기" title="구글 지도에서 열기">'+IC.pin+'</a>':'')+(locked?'':'<button type="button" class="ic" data-act="open" data-col="'+p.col+'" data-id="'+esc(p.id)+'" aria-label="위치 고치기" title="위치 고치기">'+IC.pen+'</button>')+'</span></li>';
+  });
+  h+='</ul>';
+  return h;
+}
+function gBoot(key){
+  if(gReady)return gReady;
+  window.gm_authFailure=function(){gFailed=true;toast("구글 지도 키가 맞지 않거나 이 주소에서 쓸 수 없게 막혀 있어요. 지도 설정을 확인하세요");if(tab==="map")render()};
+  gReady=new Promise(function(res,rej){
+    window.__hmGmapsReady=function(){res(window.google.maps)};
+    var s=document.createElement("script");
+    s.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key)+"&v=weekly&language=ko&region=KR&loading=async&libraries=marker,places&callback=__hmGmapsReady";
+    s.async=true;s.onerror=function(){rej(new Error("load"))};document.head.appendChild(s);
+  });
+  return gReady;
+}
+function mapAfter(){
+  if(tab!=="map"||!GH||!mapKey()||gFailed)return;
+  gBoot(mapKey()).then(function(gm){
+    if(!mapEl){mapEl=document.createElement("div");mapEl.id="gmap"}
+    var slot=$("#gmap-slot");if(slot&&mapEl.parentNode!==slot){slot.innerHTML="";slot.appendChild(mapEl)}
+    if(!gmap){
+      gmap=new gm.Map(mapEl,{center:{lat:48.8,lng:16},zoom:6,mapId:"DEMO_MAP_ID",mapTypeControl:false,streetViewControl:false,fullscreenControl:true,gestureHandling:"cooperative",clickableIcons:true});
+      gInfo=new gm.InfoWindow();
+    }
+    if(!locked){
+      var as=$("#ac-slot");
+      if(as&&!acEl&&gm.places&&gm.places.PlaceAutocompleteElement){
+        acEl=new gm.places.PlaceAutocompleteElement({});
+        acEl.setAttribute("placeholder","구글 지도에서 장소 찾아 추가");
+        var onPick=function(place){
+          if(!place)return;
+          place.fetchFields({fields:["displayName","location","formattedAddress","googleMapsURI"]}).then(function(){
+            var la=+place.location.lat().toFixed(6),ln=+place.location.lng().toFixed(6);
+            var kinds=["관광","식당","맥주","카페","온천","체험","교통"];
+            var n={id:uid(),name:place.displayName||"새 장소",city:nearestCity(la,ln),kind:kinds.indexOf(kindF)>=0?kindF:"관광",verdict:"추천",note:place.formattedAddress||"",url:"",q:(place.displayName||"")+(place.formattedAddress?", "+place.formattedAddress:""),lat:la,lng:ln,gurl:place.googleMapsURI||""};
+            S.places.push(n);mapSel="places:"+n.id;markDirty();toast("'"+n.name+"'을(를) 추가했어요. 저장하기를 누르면 남아요");
+          }).catch(function(){toast("장소 정보를 가져오지 못했어요")});
+        };
+        acEl.addEventListener("gmp-select",function(ev){onPick(ev.placePrediction&&ev.placePrediction.toPlace())});
+        acEl.addEventListener("gmp-placeselect",function(ev){onPick(ev.place)});
+      }
+      if(as&&acEl&&acEl.parentNode!==as)as.appendChild(acEl);
+    }
+    drawMarkers(gm);
+    geocodeMissing(gm);
+  }).catch(function(){var slot=$("#gmap-slot");if(slot)slot.innerHTML='<p class="map-msg">구글 지도를 불러오지 못했어요. 인터넷 연결이나 지도 설정의 키를 확인하세요.</p>'});
+}
+function drawMarkers(gm){
+  Object.keys(gMarkers).forEach(function(k){gMarkers[k].map=null});gMarkers={};
+  var P=mapFiltered().filter(hasGeo),bounds=new gm.LatLngBounds();
+  P.forEach(function(p){
+    var k=p.col+":"+p.id;
+    var pin=new gm.marker.PinElement({background:KCOL[p.kind]||"#888",borderColor:"#ffffff",glyphColor:"#ffffff",scale:k===mapSel?1.25:(p.verdict==="패스"?0.85:1)});
+    var mk=new gm.marker.AdvancedMarkerElement({map:gmap,position:{lat:p.lat,lng:p.lng},title:p.name,content:pin.element,zIndex:k===mapSel?999:(p.kind==="숙소"?500:1)});
+    mk.addListener("click",function(){mapSel=k;openInfo(p,mk);document.querySelectorAll(".map-item").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-key")===k))})});
+    gMarkers[k]=mk;bounds.extend({lat:p.lat,lng:p.lng});
+  });
+  var s=P.find(function(p){return p.col+":"+p.id===mapSel});
+  if(P.length>1)gmap.fitBounds(bounds,40);
+  else if(P.length===1){gmap.setCenter({lat:P[0].lat,lng:P[0].lng});gmap.setZoom(15)}
+}
+function openInfo(p,mk){
+  var d=document.createElement("div");d.className="map-info";
+  var b=document.createElement("b");b.textContent=p.name;d.appendChild(b);
+  var sm=document.createElement("small");sm.textContent=p.city+" · "+p.kind+(p.verdict?" · "+p.verdict:"");d.appendChild(sm);
+  if(p.note){var pp=document.createElement("p");pp.textContent=p.note.length>140?p.note.slice(0,140)+"…":p.note;d.appendChild(pp)}
+  var a=document.createElement("a");a.href=gLink(p);a.target="_blank";a.rel="noopener";a.textContent="구글 지도에서 열기";d.appendChild(a);
+  gInfo.setContent(d);gInfo.open({map:gmap,anchor:mk});
+}
+function geocodeMissing(gm){
+  if(gGeoBusy||!gm.places||!gm.places.Place||!gm.places.Place.searchByText)return;
+  var cache={};try{cache=JSON.parse(localStorage.getItem("hm-geo-cache")||"{}")||{}}catch(e){}
+  var todo=mapPoints().filter(function(p){return !hasGeo(p)&&p.q&&!gTried[p.col+":"+p.id]});
+  var fromCache=0;
+  todo=todo.filter(function(p){var c=cache[p.q];if(c){p.src.lat=c[0];p.src.lng=c[1];if(c[2]&&p.col==="places"&&!p.src.gurl)p.src.gurl=c[2];fromCache++;return false}return true});
+  if(fromCache&&!todo.length){touch();if(tab==="map")render();return}
+  if(!todo.length)return;
+  gGeoBusy=true;var found=0;
+  var step=function(i){
+    if(i>=todo.length){gGeoBusy=false;if(found||fromCache){touch();if(tab==="map")render();toast("위치 "+found+"곳을 구글 지도에서 찾았어요. 저장하기를 누르면 다음부터 바로 떠요")}return}
+    var p=todo[i];gTried[p.col+":"+p.id]=1;
+    gm.places.Place.searchByText({textQuery:p.q,fields:["location","googleMapsURI"],maxResultCount:1,language:"ko",locationBias:CITY_C[p.city]?{lat:CITY_C[p.city][0],lng:CITY_C[p.city][1]}:undefined}).then(function(r){
+      var pl=r&&r.places&&r.places[0];
+      if(pl&&pl.location){p.src.lat=+pl.location.lat().toFixed(6);p.src.lng=+pl.location.lng().toFixed(6);if(pl.googleMapsURI&&p.col==="places"&&!p.src.gurl)p.src.gurl=pl.googleMapsURI;found++;cache[p.q]=[p.src.lat,p.src.lng,pl.googleMapsURI||""];try{localStorage.setItem("hm-geo-cache",JSON.stringify(cache))}catch(e){}}
+    }).catch(function(){}).then(function(){setTimeout(function(){step(i+1)},120)});
+  };
+  step(0);
+}
+function mapKeyForm(){
+  closeForm();
+  var has=!!mapKey();
+  var f='<div class="modal" id="modal"><div class="win" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="win-h" id="mt">구글 지도 설정</div><div class="win-b" style="overflow:auto"><form id="mkf">'+
+    '<p style="margin:0 0 12px;line-height:1.6">모든 장소를 핀으로 한 번에 띄우고 지도에서 장소를 검색해 추가하려면 <b>구글 지도 API 키</b>가 필요해요. 키는 이 기기 브라우저에만 남아요.</p>'+
+    '<ol style="margin:0 0 12px;padding-left:20px;line-height:1.7"><li><a href="https://console.cloud.google.com/google/maps-apis/start" target="_blank" rel="noopener">Google Maps Platform 시작하기</a>에서 프로젝트를 만들고 결제 계정을 연결해요.</li><li><b>Maps JavaScript API</b>와 <b>Places API (New)</b>를 사용 설정해요.</li><li>사용자 인증 정보 → API 키 만들기 → 웹사이트 제한에 <code>https://moonclipse-t.github.io/*</code>, API 제한에 위 두 API만 넣어요.</li><li>만든 키(AIza…)를 아래에 붙여 넣어요.</li></ol>'+
+    '<label class="fld" for="mk">API 키<input id="mk" name="mk" type="password" autocomplete="off" placeholder="'+(has?"저장된 키가 있어요 (바꾸려면 새로 입력)":"AIza…")+'"></label>'+
+    '<div class="form-act">'+(has?'<button class="btn ghost" type="button" id="mk-del">키 지우기</button>':'')+'<button class="btn ghost" type="button" data-act="close">취소</button><button class="btn red" type="submit">저장</button></div></form></div></div></div>';
+  document.body.insertAdjacentHTML("beforeend",f);$("#mk").focus();
+  var del=$("#mk-del");if(del)del.addEventListener("click",function(){try{localStorage.removeItem(MAP_KEY_LS)}catch(e){}closeForm();location.reload()});
+  $("#mkf").addEventListener("submit",function(e){e.preventDefault();var v=($("#mk").value||"").trim();closeForm();if(v){try{localStorage.setItem(MAP_KEY_LS,v)}catch(e2){}location.reload()}});
+}
 
 /* ---------- GitHub 저장 (github.io에서 열었을 때) ---------- */
 var GH=/\.github\.io$/i.test(location.hostname);
