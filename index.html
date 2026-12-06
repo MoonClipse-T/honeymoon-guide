@@ -848,6 +848,7 @@ function save(){
   document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
   S.meta.updated=new Date().toISOString();
   lsSet({base:BASE.meta.updated,state:S,n:dirty,pending:S.meta.updated});
+  if(GH){ghSave(prev);return}
   if(!art){S.meta.updated=prev;toast("여기서는 서버 저장을 쓸 수 없어 이 브라우저에만 보관했어요");return}
   toast("저장하는 중…");
   art.publish(buildDoc(S)).then(function(){toast("저장했어요")}).catch(function(err){
@@ -999,8 +1000,57 @@ function frame(t){
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});
 var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(buildScene,150)});
 
+/* ---------- GitHub 저장 (github.io에서 열었을 때) ---------- */
+var GH=/\.github\.io$/i.test(location.hostname);
+var GH_API="https://api.github.com/repos/MoonClipse-T/honeymoon-guide/contents/src/data.json";
+var GH_TK="hm-gh-token",ghSha=null,ghBusy=false;
+function ghToken(){try{return localStorage.getItem(GH_TK)||""}catch(e){return ""}}
+function ghHeaders(){var h={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};var tk=ghToken();if(tk)h.Authorization="Bearer "+tk;return h}
+function b64ToText(b){var bin=atob(b.replace(/\s/g,""));var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function textToB64(s){var u=new TextEncoder().encode(s),bin="";for(var i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(bin)}
+function ghLoad(){
+  return fetch(GH_API+"?ref=main&t="+Date.now(),{headers:ghHeaders(),cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
+    ghSha=j.sha;var remote=JSON.parse(b64ToText(j.content));
+    if(remote.meta&&remote.meta.updated!==BASE.meta.updated&&!dirty){
+      BASE=remote;S=clone(BASE);S.checks=S.checks||{};S.stays=S.stays||[];migrateItems(S);
+      var dr=lsGet();if(dr&&dr.pending&&dr.pending===S.meta.updated)lsSet(null);
+      render();
+    }
+  }).catch(function(){});
+}
+function ghTokenForm(after){
+  closeForm();
+  var has=!!ghToken();
+  var f='<div class="modal" id="modal"><div class="win" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="win-h" id="mt">GitHub에 저장하기</div><div class="win-b" style="overflow:auto"><form id="tf">'+
+    '<p style="margin:0 0 12px;line-height:1.6">이 사이트는 GitHub 저장소(MoonClipse-T/honeymoon-guide)에 바로 저장해요. 처음 한 번만 <b>GitHub 토큰</b>을 넣어 주세요. 토큰은 이 기기 브라우저에만 남아요.</p>'+
+    '<ol style="margin:0 0 12px;padding-left:20px;line-height:1.7"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 열어요 (Fine-grained token).</li><li>Repository access → <b>Only select repositories</b> → honeymoon-guide</li><li>Permissions → Repository → <b>Contents: Read and write</b></li><li>만든 토큰(github_pat_…)을 아래에 붙여 넣어요.</li></ol>'+
+    '<label class="fld" for="tk">토큰<input id="tk" name="tk" type="password" autocomplete="off" placeholder="'+(has?"저장된 토큰이 있어요 (바꾸려면 새로 입력)":"github_pat_…")+'"></label>'+
+    '<div class="form-act">'+(has?'<button class="btn ghost" type="button" id="tk-del">토큰 지우기</button>':'')+'<button class="btn ghost" type="button" data-act="close">취소</button><button class="btn red" type="submit">저장하고 계속</button></div></form></div></div></div>';
+  document.body.insertAdjacentHTML("beforeend",f);$("#tk").focus();
+  var del=$("#tk-del");if(del)del.addEventListener("click",function(){try{localStorage.removeItem(GH_TK)}catch(e){}closeForm();toast("이 기기에서 토큰을 지웠어요")});
+  $("#tf").addEventListener("submit",function(e){e.preventDefault();var v=($("#tk").value||"").trim();if(v){try{localStorage.setItem(GH_TK,v)}catch(e2){}}closeForm();if(ghToken()&&after)after()});
+}
+function ghSave(prev){
+  if(!ghToken()){S.meta.updated=prev;ghTokenForm(function(){save()});return}
+  if(ghBusy)return;ghBusy=true;toast("GitHub에 저장하는 중…");
+  var put=function(){
+    var body={message:"사이트에서 수정 ("+dirty+"건)",content:textToB64(JSON.stringify(S,null,1)),branch:"main"};if(ghSha)body.sha=ghSha;
+    return fetch(GH_API,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)});
+  };
+  (ghSha?Promise.resolve():ghLoad()).then(put).then(function(r){
+    ghBusy=false;
+    if(r.ok)return r.json().then(function(j){ghSha=j.content&&j.content.sha;BASE=clone(S);dirty=0;pendingDel=null;lsSet(null);render();refreshSaveBar();toast("GitHub에 저장했어요. 다른 기기에서는 새로고침하면 보여요")});
+    S.meta.updated=prev;keep();
+    if(r.status===401){try{localStorage.removeItem(GH_TK)}catch(e){}toast("토큰이 맞지 않거나 만료됐어요. 다시 넣어 주세요");ghTokenForm(function(){save()})}
+    else if(r.status===403||r.status===404){toast("이 토큰에는 저장 권한이 없어요 (Contents: Read and write 필요)")}
+    else if(r.status===409||r.status===422){toast("다른 기기에서 먼저 저장했어요. 새로고침하면 수정본을 다시 불러올 수 있어요")}
+    else toast("저장하지 못했어요 ("+r.status+"). 잠시 뒤 다시 눌러 주세요");
+  }).catch(function(){ghBusy=false;S.meta.updated=prev;keep();toast("인터넷 연결을 확인하고 다시 눌러 주세요")});
+}
+
 render();
-if(window.claude&&window.claude.use){window.claude.use("artifact").then(function(a){art=a;if(!a)canWrite=false}).catch(function(){})}
+if(GH){ghLoad()}
+else if(window.claude&&window.claude.use){window.claude.use("artifact").then(function(a){art=a;if(!a)canWrite=false}).catch(function(){})}
 })();
 </script>
 
