@@ -390,7 +390,7 @@ var safeUrl=function(u){return /^https?:\/\//i.test(u||"")?u:""};
 var clone=function(o){return JSON.parse(JSON.stringify(o))};
 var BASE=JSON.parse(document.getElementById("trip-data").textContent);
 var S=clone(BASE);
-var dirty=0,editMode=false,tab="days",q="",city="",kindF="",pendingDel=null;
+var MB=null,dirty=0,editMode=false,tab="days",q="",city="",kindF="",pendingDel=null;
 var art=null,canWrite=true;
 var LS="hm-guide-draft";
 var RESET=":root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
@@ -507,8 +507,8 @@ function render(){
   if(sel)strip.scrollLeft=sel.offsetLeft-strip.clientWidth/2+sel.offsetWidth/2;
 }
 function refreshSaveBar(){var old=$(".savebar"),html=saveBarHtml();if(old)old.remove();if(html)document.body.insertAdjacentHTML("beforeend",html)}
-function touch(){dirty++;lsSet({base:BASE.meta.updated,state:S,n:dirty});refreshSaveBar()}
-function keep(){lsSet({base:BASE.meta.updated,state:S,n:dirty})}
+function touch(){dirty++;lsSet({base:BASE.meta.updated,bs:MB||BASE,state:S,n:dirty});refreshSaveBar()}
+function keep(){lsSet({base:BASE.meta.updated,bs:MB||BASE,state:S,n:dirty})}
 function dueWord(s){var n=dDiff(s);if(n==null)return "";if(n<0)return " (지남 "+(-n)+"일)";if(n===0)return " (오늘)";return " (D-"+n+")"}
 
 /* ---------- 바로 편집 조각 ---------- */
@@ -861,7 +861,7 @@ function save(){
   var prev=S.meta.updated;
   document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
   S.meta.updated=new Date().toISOString();
-  lsSet({base:BASE.meta.updated,state:S,n:dirty,pending:S.meta.updated});
+  lsSet({base:BASE.meta.updated,bs:MB||BASE,state:S,n:dirty,pending:S.meta.updated});
   if(GH){ghSave(prev);return}
   if(!art){S.meta.updated=prev;toast("여기서는 서버 저장을 쓸 수 없어 이 브라우저에만 보관했어요");return}
   toast("저장하는 중…");
@@ -923,8 +923,8 @@ document.addEventListener("click",function(e){
   else if(a==="swdel"){var row=b.closest(".swipe");if(row)swipeDelete(row)}
   else if(a==="tick"){var i=findIdx("quests",b.getAttribute("data-id"));S.quests[i].done=!S.quests[i].done;markDirty()}
   else if(a==="save"){save()}
-  else if(a==="revert"){if(pendingDel==="revert"){S=clone(BASE);migrateItems(S);dirty=0;pendingDel=null;lsSet(null);render();toast("마지막 저장 상태로 되돌렸어요")}else{pendingDel="revert";refreshSaveBar();setTimeout(function(){if(pendingDel==="revert"){pendingDel=null;refreshSaveBar()}},3500)}}
-  else if(a==="draft-load"){S=draft.state;migrateItems(S);S.meta.updated=BASE.meta.updated;dirty=draft.n;showDraftBanner=false;render();toast("수정본을 불러왔어요. 저장하기를 눌러 마무리하세요")}
+  else if(a==="revert"){if(pendingDel==="revert"){S=clone(BASE);MB=null;migrateItems(S);dirty=0;pendingDel=null;lsSet(null);render();toast("마지막 저장 상태로 되돌렸어요")}else{pendingDel="revert";refreshSaveBar();setTimeout(function(){if(pendingDel==="revert"){pendingDel=null;refreshSaveBar()}},3500)}}
+  else if(a==="draft-load"){S=draft.state;MB=draft.bs||null;migrateItems(S);S.meta.updated=BASE.meta.updated;dirty=draft.n;showDraftBanner=false;render();toast("수정본을 불러왔어요. 저장하기를 눌러 마무리하세요")}
   else if(a==="draft-drop"){lsSet(null);showDraftBanner=false;draft=null;render()}
 });
 function removeStop(key){var d=curDayObj();if(!d)return;d.items=d.items.filter(function(x){return x[2]!==key});delete S.checks[d.id+":"+key];markDirty();toast("삭제했어요. 되돌리기로 살릴 수 있어요")}
@@ -1465,7 +1465,7 @@ function ghLoad(){
   return fetch(GH_API+"?ref=main&t="+Date.now(),{headers:ghHeaders(),cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
     ghSha=j.sha;var remote=JSON.parse(b64ToText(j.content));
     if(remote.meta&&!dirty&&JSON.stringify(remote)!==JSON.stringify(BASE)){
-      BASE=remote;S=clone(BASE);S.checks=S.checks||{};S.stays=S.stays||[];migrateItems(S);
+      BASE=remote;MB=null;S=clone(BASE);S.checks=S.checks||{};S.stays=S.stays||[];migrateItems(S);
       var dr=lsGet();if(dr&&dr.pending&&dr.pending===S.meta.updated)lsSet(null);
       render();
     }
@@ -1485,22 +1485,69 @@ function ghTokenForm(after){
   var del=$("#tk-del");if(del)del.addEventListener("click",function(){try{localStorage.removeItem(GH_TK)}catch(e){}closeForm();toast("이 기기에서 토큰을 지웠어요")});
   $("#tf").addEventListener("submit",function(e){e.preventDefault();var v=($("#tk").value||"").trim();if(v){try{localStorage.setItem(GH_TK,v)}catch(e2){}}closeForm();if(ghToken()&&after)after()});
 }
+/* ---------- 저장할 때 다른 기기의 수정과 합치기 (3-way merge) ---------- */
+function jeq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function cl(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x))}
+function isObj(x){return !!x&&typeof x==="object"&&!Array.isArray(x)}
+function idOf(x){if(Array.isArray(x))return x.length===3&&typeof x[2]==="string"?x[2]:undefined;return isObj(x)&&typeof x.id==="string"?x.id:undefined}
+function idList(a){return Array.isArray(a)&&a.every(function(x){return idOf(x)!==undefined})}
+function merge3(b,m,t){
+  if(jeq(m,b))return cl(t);
+  if(jeq(t,b)||jeq(m,t))return cl(m);
+  if(m===undefined)return cl(t);
+  if(t===undefined)return cl(m);
+  if(isObj(m)&&isObj(t)){
+    var bb=isObj(b)?b:{},o={},ks={};[bb,m,t].forEach(function(x){Object.keys(x).forEach(function(k){ks[k]=1})});
+    Object.keys(ks).forEach(function(k){var v=merge3(bb[k],m[k],t[k]);if(v!==undefined)o[k]=v});
+    return o;
+  }
+  if(idList(m)&&idList(t)&&(b===undefined||idList(b))&&(m.length||t.length))return mergeList(b||[],m,t);
+  return cl(m);
+}
+function mergeList(b,m,t){
+  var BM={},MM={},TM={};
+  b.forEach(function(x){BM[idOf(x)]=x});m.forEach(function(x){MM[idOf(x)]=x});t.forEach(function(x){TM[idOf(x)]=x});
+  var keep=function(id){var inB=id in BM,inM=id in MM,inT=id in TM;
+    if(inM&&inT)return true;
+    if(inM)return !inB||!jeq(MM[id],BM[id]);
+    if(inT)return !inB||!jeq(TM[id],BM[id]);
+    return false};
+  var ids=function(a){return a.map(idOf)};
+  var theirsMoved=!jeq(ids(t).filter(function(id){return id in BM}),ids(b).filter(function(id){return id in TM}));
+  var sk=theirsMoved?t:m,ot=theirsMoved?m:t,out=[];
+  sk.forEach(function(x){var id=idOf(x);if(keep(id)&&out.indexOf(id)<0)out.push(id)});
+  var prev=null;
+  ot.forEach(function(x){var id=idOf(x);if(out.indexOf(id)<0&&keep(id))out.splice(prev?out.indexOf(prev)+1:0,0,id);if(out.indexOf(id)>=0)prev=id});
+  return out.map(function(id){return merge3(BM[id],MM[id],TM[id])});
+}
 function ghSave(prev){
   if(!ghToken()){S.meta.updated=prev;ghTokenForm(function(){save()});return}
   if(ghBusy)return;ghBusy=true;toast("GitHub에 저장하는 중…");
-  var put=function(){
-    var body={message:"사이트에서 수정 ("+dirty+"건)",content:textToB64(JSON.stringify(S,null,1)),branch:"main"};if(ghSha)body.sha=ghSha;
-    return fetch(GH_API,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)});
+  var tries=0,merged=false;
+  var attempt=function(){
+    return fetch(GH_API+"?ref=main&t="+Date.now(),{headers:ghHeaders(),cache:"no-store"}).then(function(r){
+      if(!r.ok)return r;
+      return r.json().then(function(j){
+        var remote=JSON.parse(b64ToText(j.content)),base=MB||BASE;
+        if(!jeq(remote,base)){
+          var up=S.meta.updated;S=merge3(base,S,remote);S.meta.updated=up;S.checks=S.checks||{};S.stays=S.stays||[];migrateItems(S);
+          MB=remote;merged=true;keep();
+        }
+        var body={message:"사이트에서 수정 ("+dirty+"건)",content:textToB64(JSON.stringify(S,null,1)),branch:"main",sha:j.sha};
+        return fetch(GH_API,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)});
+      });
+    }).then(function(r){if((r.status===409||r.status===422)&&++tries<4)return attempt();return r});
   };
-  (ghSha?Promise.resolve():ghLoad()).then(put).then(function(r){
+  attempt().then(function(r){
     ghBusy=false;
-    if(r.ok)return r.json().then(function(j){ghSha=j.content&&j.content.sha;BASE=clone(S);dirty=0;pendingDel=null;lsSet(null);render();refreshSaveBar();toast("GitHub에 저장했어요. 다른 기기에서는 새로고침하면 보여요")});
-    S.meta.updated=prev;keep();
+    if(r.ok)return r.json().then(function(j){ghSha=j.content&&j.content.sha;BASE=clone(S);MB=null;dirty=0;pendingDel=null;lsSet(null);render();refreshSaveBar();
+      toast(merged?"다른 기기에서 고친 내용과 합쳐서 저장했어요":"GitHub에 저장했어요. 다른 기기에서는 새로고침하면 보여요")});
+    S.meta.updated=prev;keep();if(merged)render();
     if(r.status===401){try{localStorage.removeItem(GH_TK)}catch(e){}toast("토큰이 맞지 않거나 만료됐어요. 다시 넣어 주세요");ghTokenForm(function(){save()})}
     else if(r.status===403||r.status===404){try{localStorage.removeItem(GH_TK)}catch(e){}toast("이 토큰으로는 이 저장소에 저장할 수 없어요. 주인 계정에서 만든 토큰(Contents: Read and write)을 넣어 주세요");ghTokenForm(function(){save()})}
-    else if(r.status===409||r.status===422){toast("다른 기기에서 먼저 저장했어요. 새로고침하면 수정본을 다시 불러올 수 있어요")}
-    else toast("저장하지 못했어요 ("+r.status+"). 잠시 뒤 다시 눌러 주세요");
-  }).catch(function(){ghBusy=false;S.meta.updated=prev;keep();toast("인터넷 연결을 확인하고 다시 눌러 주세요")});
+    else if(r.status===409||r.status===422){toast("다른 기기와 동시에 저장했어요. 수정은 남아 있으니 저장하기를 한 번 더 눌러 주세요")}
+    else toast("저장하지 못했어요 ("+r.status+"). 수정은 남아 있으니 잠시 뒤 다시 눌러 주세요");
+  }).catch(function(){ghBusy=false;S.meta.updated=prev;keep();toast("인터넷 연결을 확인하고 다시 눌러 주세요. 수정은 남아 있어요")});
 }
 
 render();
