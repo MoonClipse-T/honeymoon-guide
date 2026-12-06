@@ -3,7 +3,7 @@
   "title": "두 사람의 크리스마스 원정",
   "sub": "한국인 인스타 후기로 다시 짠, 프라하에서 부다페스트까지 8박 9일 신혼여행",
   "start": "2026-12-12",
-  "updated": "2026-12-06T13:30:00.000Z"
+  "updated": "2026-12-06T14:30:00.000Z"
  },
  "days": [
   {
@@ -624,7 +624,9 @@
    "verdict": "필수",
    "note": "인스타 약 17건으로 가장 많아요. \"해 진 뒤 조명 켜질 때 가라\". 11/28~1/6 매일 10~22시, 트리 쇼 매시 30분. 단점: 인산인해라 가방은 앞으로.",
    "url": "https://www.prague.eu/en/whats-on/christmas-markets",
-   "q": "Staroměstské náměstí, Praha"
+   "q": "Staroměstské náměstí, Praha",
+   "lat": 50.0875,
+   "lng": 14.4214
   },
   {
    "id": "i7p5dzb",
@@ -634,7 +636,9 @@
    "verdict": "필수",
    "note": "인스타 10건. 꼴레뇨+맥주 최고라는 평. 불만은 줄과 많은 양 → 꼴레뇨 1개를 둘이 나눠요. 본점 Mostecká 47/16, 2호점 Vodičkova(웨이팅 없다는 글). 매일 12:00~23:30.",
    "url": "https://www.prague.eu/en/object/food/3369/pork-s",
-   "q": "Pork's, Mostecká 47/16, Praha"
+   "q": "Pork's, Mostecká 47/16, Praha",
+   "lat": 50.087421,
+   "lng": 14.406037
   },
   {
    "id": "a3u2cib",
@@ -653,7 +657,9 @@
    "verdict": "기념일",
    "note": "13일(일) 18:00 기념일 저녁. 일요일 12:00~15:00, 18:00~22:00(확인 완료). 한국인 인스타 근거 없음, 미쉐린 근거로 고름.",
    "url": "https://www.tasteofprague.com/pragueblog/michelin-stars-prague-2025",
-   "q": "Field restaurant, Praha"
+   "q": "Field restaurant, Praha",
+   "lat": 50.09182,
+   "lng": 14.42206
   },
   {
    "id": "izdeiy6",
@@ -663,7 +669,7 @@
    "verdict": "선택",
    "note": "인스타 1건(근거 약함). 꼴레뇨와 코젤. Pork's 예약이 안 될 때 대안.",
    "url": "https://www.instagram.com/p/DgJlvINkzjT/",
-   "q": "Kozlovna Apropos, Praha"
+   "q": "Kozlovna Apropos, Křižovnická 4, Praha"
   },
   {
    "id": "ljk908r",
@@ -673,7 +679,7 @@
    "verdict": "선택",
    "note": "인스타 1건(근거 약함). 꼴레뇨.",
    "url": "https://www.instagram.com/reel6/reel/DgZ12x4yTvn/",
-   "q": "Ribs of Prague, Praha"
+   "q": "Ribs of Prague, Melantrichova 5, Praha"
   },
   {
    "id": "kt69u6q",
@@ -683,7 +689,9 @@
    "verdict": "선택",
    "note": "한국인 인스타 근거 없음. 외국 맥주 가이드는 로칼을 높게 평가. 맥주 한 잔만, 검증이 없다는 걸 알고 가기. 티그라는 현금만.",
    "url": "https://uproxx.com/?p=401057874",
-   "q": "Lokál Dlouhááá, Praha"
+   "q": "Lokál Dlouhááá, Praha",
+   "lat": 50.09074,
+   "lng": 14.42576
   },
   {
    "id": "kgvs9h8",
@@ -693,7 +701,7 @@
    "verdict": "선택",
    "note": "인스타 1건(근거 약함). 스페셜티 커피를 들고 성까지 걷기.",
    "url": "https://www.instagram.com/p/DUf3jtWEc3g/",
-   "q": "Ebel Coffee House, Řetězová, Praha"
+   "q": "Ebel Coffee, Řetězová 9, Praha"
   },
   {
    "id": "o0j3kia",
@@ -710,9 +718,11 @@
    "city": "프라하",
    "kind": "카페",
    "verdict": "패스",
-   "note": "인스타 1건. 테라스 카페라 12월엔 추워서 의미가 약함.",
+   "note": "인스타 1건. 테라스 카페라 12월엔 추워서 의미가 약함. 지도 핀은 카페가 아니라 노비 스베트 골목 위치예요.",
    "url": "https://www.instagram.com/p/DWTLT7SDbHP/",
-   "q": "Kavárna Nový Svět, Praha"
+   "q": "Kavárna Nový Svět, Praha",
+   "lat": 50.09123,
+   "lng": 14.38964
   },
   {
    "id": "tp4utxe",
@@ -720,8 +730,9 @@
    "city": "프라하",
    "kind": "카페",
    "verdict": "패스",
-   "note": "가게 자체 계정 글이라 광고 의심. 한국 음식이 그리울 때만.",
-   "url": "https://www.instagram.com/reel/DgU0aVct1Dk/"
+   "note": "가게 자체 계정 글이라 광고 의심. 한국 음식이 그리울 때만. 찾은 주소는 카페 수수(Školská 14)뿐이고 2019년 정보라 문을 닫았을 수 있어요. 카페 마루는 찾지 못했어요.",
+   "url": "https://www.instagram.com/reel/DgU0aVct1Dk/",
+   "q": "Cafe Susu, Školská 14, Praha"
   },
   {
    "id": "m3axkzx",
@@ -740,7 +751,9 @@
    "verdict": "추천",
    "note": "신혼부부가 올린 아이폰 사진 스팟 목록(1건, 근거 약함). 레트나 공원·스트라호프 전망대는 인스타 근거 없음.",
    "url": "https://www.instagram.com/p/DSuv_HyEXDm/",
-   "q": "Malostranské náměstí, Praha"
+   "q": "Malostranské náměstí, Praha",
+   "lat": 50.0881,
+   "lng": 14.4039
   },
   {
    "id": "4fbfbp8",
@@ -759,7 +772,9 @@
    "verdict": "추천",
    "note": "12일 밤, 13일 해 질 녘. 소매치기 주의 구역(블로그 근거).",
    "url": "",
-   "q": "Karlův most, Praha"
+   "q": "Karlův most, Praha",
+   "lat": 50.08639,
+   "lng": 14.41194
   },
   {
    "id": "unktyng",
@@ -769,7 +784,9 @@
    "verdict": "필수",
    "note": "한국인 글의 주인공. \"왜 1등 마켓인지 알겠다\". 11/25~12/24 10~21시, 무료. 슈톨렌·소시지·글뤼바인. 슈톨렌 축제(12/5)는 이미 끝남.",
    "url": "https://www.instagram.com/p/DghHXefiFUr/",
-   "q": "Dresdner Striezelmarkt, Altmarkt, Dresden"
+   "q": "Dresdner Striezelmarkt, Altmarkt, Dresden",
+   "lat": 51.049631,
+   "lng": 13.737964
   },
   {
    "id": "odws2ly",
@@ -779,7 +796,9 @@
    "verdict": "선택",
    "note": "블로그에만 나와 근거 약함. 입장 마감 17:30.",
    "url": "",
-   "q": "Kreuzkirche, Dresden"
+   "q": "Kreuzkirche, Dresden",
+   "lat": 51.04889,
+   "lng": 13.73917
   },
   {
    "id": "zsirebr",
@@ -789,7 +808,9 @@
    "verdict": "필수",
    "note": "한국인 겨울 사진 대부분이 '눈 덮인 빨간 지붕'. 성탑 화~일 9:00~15:30쯤(16:00이라는 출처도 있어 미확인), 12/20까지. 반대 의견: \"예쁘다 이상이 없어 허전\". 2시간이면 충분.",
    "url": "https://www.zamek-ceskykrumlov.cz/en/plan-your-visit/opening-hours",
-   "q": "Zámecká věž, Český Krumlov"
+   "q": "Zámecká věž, Český Krumlov",
+   "lat": 48.812794,
+   "lng": 14.315228
   },
   {
    "id": "7w7vltz",
@@ -799,7 +820,7 @@
    "verdict": "선택",
    "note": "인스타 근거 없음, 블로그로만 확인(근거 약함). 라자냐, 티본+맥주. 강변 식당은 비싸다는 평.",
    "url": "https://kr.trip.com/moments/theme/destination-cesky-krumlov-8532-restaurant-993134/",
-   "q": "Papa's Living Restaurant, Český Krumlov"
+   "q": "Papa's Living, Latrán 13, Český Krumlov"
   },
   {
    "id": "nykw4q0",
@@ -809,7 +830,7 @@
    "verdict": "필수",
    "note": "\"겨울왕국 마을\" 사진 1위. 불만도 있음: \"중국인가 유럽인가\", \"관광객에 치였다\" → 당일치기 관광객이 빠진 저녁에 가세요.",
    "url": "https://www.hallstatt.net/about-hallstatt/sehenswertes-en-US/hallstatt-photo-point/",
-   "q": "Hallstatt Viewpoint, Gosaumühlstraße, Hallstatt"
+   "q": "Hallstatt Viewpoint, Gosaumühlstraße 68, Hallstatt"
   },
   {
    "id": "x63b505",
@@ -819,7 +840,7 @@
    "verdict": "추천",
    "note": "인스타 3건. 1400년대 양조장 건물, 오리 요리 강추. 11/3~12/3 휴업 후 재개. 화요일(15일) 영업 여부 미확인 → 예약하며 확인.",
    "url": "https://www.instagram.com/p/CagAyIEvKoI/",
-   "q": "Bräugasthof Hallstatt"
+   "q": "Bräugasthof Hallstatt, Seestraße 120, Hallstatt"
   },
   {
    "id": "93cuhop",
@@ -838,7 +859,9 @@
    "verdict": "선택",
    "note": "인스타 1건(근거 약함). 호수 뷰, 잼 곁들인 슈니첼. 겨울 영업 미확인.",
    "url": "https://www.instagram.com/p/DRs-iZJkr4-/",
-   "q": "Seehotel Grüner Baum, Hallstatt"
+   "q": "Seehotel Grüner Baum, Hallstatt",
+   "lat": 47.56245,
+   "lng": 13.64966
   },
   {
    "id": "dazty8a",
@@ -846,9 +869,11 @@
    "city": "할슈타트",
    "kind": "식당",
    "verdict": "선택",
-   "note": "인스타 근거 없음. 11/26~12/26 평일 11:30~14:00, 17:30~21:00. 브로이가스트호프가 쉬면 대안.",
+   "note": "인스타 근거 없음. 11/26~12/26 평일 11:30~14:00, 17:30~21:00. 브로이가스트호프가 쉬면 대안. 같은 호텔 식당이 'Restaurant im Kainz'(Landungsplatz 101)로 나오는 곳도 있어요(미확인).",
    "url": "https://dachstein.salzkammergut.at/en/oesterreich-gastronomie/detail/430000224/restaurant-seeauer-heritage-hotel-hallstatt.html",
-   "q": "Restaurant Seeauer, Heritage Hotel Hallstatt"
+   "q": "Restaurant Seeauer, Heritage Hotel Hallstatt",
+   "lat": 47.562967,
+   "lng": 13.649004
   },
   {
    "id": "kve4opf",
@@ -856,9 +881,9 @@
    "city": "할슈타트",
    "kind": "카페",
    "verdict": "선택",
-   "note": "인스타 2~3건. 호수 뷰는 좋지만 \"카드 안 되고 맛은 평범\". 뷰만 보러.",
+   "note": "인스타 2~3건. 호수 뷰는 좋지만 \"카드 안 되고 맛은 평범\". 뷰만 보러. 할슈타트 마을 안의 'Seecafe'는 확인하지 못했어요. 찾은 곳은 호수 건너 오버트라운의 Seecafé(Obertraun 301)라 지도에는 넣지 않았어요.",
    "url": "https://www.instagram.com/p/DdgYQvxEkfF/",
-   "q": "Seecafe, Hallstatt"
+   "q": ""
   },
   {
    "id": "8l3nann",
@@ -885,9 +910,11 @@
    "city": "할슈타트",
    "kind": "관광",
    "verdict": "선택",
-   "note": "첫 운행 9:00, 마지막 하행 16:30, 왕복 1인 €29. 12월 스카이워크 한국인 인스타 근거 없음.",
+   "note": "첫 운행 9:00, 마지막 하행 16:30, 왕복 1인 €29. 12월 스카이워크 한국인 인스타 근거 없음. 지도 핀은 전망대 바로 위 루돌프 탑 위치예요.",
    "url": "https://www.salzwelten.at/en/hallstatt/prices-opening-hours",
-   "q": "Skywalk Welterbeblick, Hallstatt"
+   "q": "Skywalk Welterbeblick, Hallstatt",
+   "lat": 47.561117,
+   "lng": 13.643068
   },
   {
    "id": "8uwu5qz",
@@ -897,7 +924,9 @@
    "verdict": "추천",
    "note": "할슈타트 근처에서 한국인이 가장 많이 들른 곳(약 13건, 겹친 글 있음). \"할슈타트보다 좋았다\". 12월 결빙 여부 미확인. 버스는 환승이라 위험 → 15일 투어가 들러 줄 때만.",
    "url": "https://www.instagram.com/p/C_QYY4_PxiC/",
-   "q": "Vorderer Gosausee, Gosau"
+   "q": "Vorderer Gosausee, Gosau",
+   "lat": 47.532955,
+   "lng": 13.497263
   },
   {
    "id": "rng9s6l",
@@ -907,7 +936,9 @@
    "verdict": "필수",
    "note": "한국인 15건 중 11건. \"비엔나는 마켓이 다했다\". 11/13~12/26 10~22시, U2 라트하우스역. 소시지와 감자전이 맛있다는 글(근거 약함).",
    "url": "https://www.instagram.com/p/DgiFK5kErT2/",
-   "q": "Rathausplatz, Wien"
+   "q": "Rathausplatz, Wien",
+   "lat": 48.2106,
+   "lng": 16.3587
   },
   {
    "id": "pnmykpv",
@@ -917,7 +948,9 @@
    "verdict": "선택",
    "note": "인스타 근거 없음(리뷰 사이트). 한 조각 약 €9.9, 매우 달다는 평, 연말 줄.",
    "url": "https://www.trvlogue.com/ko/cafe-sacher-vienna-guide",
-   "q": "Café Sacher Wien"
+   "q": "Café Sacher Wien",
+   "lat": 48.20389,
+   "lng": 16.36944
   },
   {
    "id": "dvb4hqj",
@@ -927,7 +960,9 @@
    "verdict": "선택",
    "note": "인스타 근거 없음. 예약 안 받고 줄이 김.",
    "url": "https://www.trvlogue.com/ko/cafe-demel-vienna-review",
-   "q": "Demel, Kohlmarkt, Wien"
+   "q": "Demel, Kohlmarkt, Wien",
+   "lat": 48.20863,
+   "lng": 16.36717
   },
   {
    "id": "walviht",
@@ -937,7 +972,9 @@
    "verdict": "패스",
    "note": "인스타 근거 없음. 본점·2호점 헷갈림, 2주 전 예약 후기. 몇 시간 경유에는 마켓 음식이 덜 피곤해요.",
    "url": "https://polle.com/place/3JuCQf/Figlm%C3%BCller",
-   "q": "Figlmüller Wollzeile, Wien"
+   "q": "Figlmüller Wollzeile, Wien",
+   "lat": 48.209192,
+   "lng": 16.374519
   },
   {
    "id": "7efmllf",
@@ -947,7 +984,9 @@
    "verdict": "기념일",
    "note": "인스타 2건 \"인생 맛집\", 푸아그라. Aranykéz u. 2, 뵈뢰슈머르치 근처. 영업시간 미확인 → 예약하며 확인.",
    "url": "https://www.instagram.com/p/DPDsgXvETty/",
-   "q": "Comme Chez Soi, Aranykéz utca 2, Budapest"
+   "q": "Comme Chez Soi, Aranykéz utca 2, Budapest",
+   "lat": 47.49449,
+   "lng": 19.05134
   },
   {
    "id": "7dtptnr",
@@ -957,7 +996,9 @@
    "verdict": "필수",
    "note": "한국인 사진 거의 전부. \"세계 3대 야경, 와 미쳤다\". 반대로 \"야경 말고는 별거 없다\"는 글도 있음.",
    "url": "https://www.instagram.com/p/DLL5ppPv-fy/",
-   "q": "Batthyány tér, Budapest"
+   "q": "Batthyány tér, Budapest",
+   "lat": 47.506222,
+   "lng": 19.038622
   },
   {
    "id": "wjea3ar",
@@ -967,7 +1008,9 @@
    "verdict": "추천",
    "note": "블루아워 사진 명소. 1/1까지. 추위와 인파 주의.",
    "url": "https://www.instagram.com/reel/DgXlkEci07i/",
-   "q": "Szent István Bazilika, Budapest"
+   "q": "Szent István Bazilika, Budapest",
+   "lat": 47.500833,
+   "lng": 19.053889
   },
   {
    "id": "qhcjz3o",
@@ -977,7 +1020,9 @@
    "verdict": "추천",
    "note": "12/31까지. \"마켓에 밥 먹으러 갔다가 얼어 죽을 뻔\".",
    "url": "https://www.instagram.com/p/DgN0vPhE93g/",
-   "q": "Vörösmarty tér, Budapest"
+   "q": "Vörösmarty tér, Budapest",
+   "lat": 47.496594,
+   "lng": 19.050667
   },
   {
    "id": "au0leeu",
@@ -987,7 +1032,9 @@
    "verdict": "추천",
    "note": "어부의 요새·마차시 성당 근처. 머그는 여기서 산다는 팁.",
    "url": "https://www.instagram.com/reel/DggbnXDK9Kw/",
-   "q": "Szentháromság tér, Budapest"
+   "q": "Szentháromság tér, Budapest",
+   "lat": 47.5019,
+   "lng": 19.0338
   },
   {
    "id": "k6tmbqf",
@@ -997,7 +1044,9 @@
    "verdict": "추천",
    "note": "야경 사진도 있음. 사람 적은 9시 전 추천.",
    "url": "https://www.instagram.com/reel/DeMCKJHKlOs/",
-   "q": "Halászbástya, Budapest"
+   "q": "Halászbástya, Budapest",
+   "lat": 47.5027,
+   "lng": 19.0344
   },
   {
    "id": "26lspp1",
@@ -1007,7 +1056,7 @@
    "verdict": "선택",
    "note": "인스타 근거 없음(외국 굴라시 평가). 월~토 12:00~16:00, 마지막 입장 14:30, 일요일 휴무(확인 완료). 18일(금) 점심.",
    "url": "",
-   "q": "Stand25 Bisztró, Budapest"
+   "q": "Stand25 Bisztró, Attila út 10, Budapest"
   },
   {
    "id": "esiqzub",
@@ -1017,7 +1066,9 @@
    "verdict": "선택",
    "note": "인스타 1건(근거 약함). \"가장 맛있었던 현지 맛집, 마지막 독주 서비스\". 영웅광장 근처.",
    "url": "https://www.instagram.com/p/DeJ0p1ZFODo/",
-   "q": "Paprika Vendéglő, Budapest"
+   "q": "Paprika Vendéglő, Budapest",
+   "lat": 47.5089,
+   "lng": 19.0831
   },
   {
    "id": "luc479r",
@@ -1027,7 +1078,9 @@
    "verdict": "선택",
    "note": "인스타 1건(근거 약함). \"왜 인기 많은지 알겠다\".",
    "url": "https://www.instagram.com/p/DcwS5SKgTrf/",
-   "q": "Menza, Liszt Ferenc tér, Budapest"
+   "q": "Menza, Liszt Ferenc tér, Budapest",
+   "lat": 47.504,
+   "lng": 19.06268
   },
   {
    "id": "nvwqezq",
@@ -1037,7 +1090,9 @@
    "verdict": "선택",
    "note": "인스타 1건 \"너무 짜고 물린다\" → 하나 사서 나눠 먹기.",
    "url": "https://www.instagram.com/p/DXZ9ErGjPGb/",
-   "q": "Központi Vásárcsarnok, Budapest"
+   "q": "Központi Vásárcsarnok, Budapest",
+   "lat": 47.48667,
+   "lng": 19.05889
   },
   {
    "id": "5ipbt97",
@@ -1047,7 +1102,9 @@
    "verdict": "패스",
    "note": "인스타 1건 \"유튜브 보고 갔는데 별로\".",
    "url": "https://www.instagram.com/p/DWT1PJiEtuX/",
-   "q": "Getto Gulyás, Budapest"
+   "q": "Getto Gulyás, Budapest",
+   "lat": 47.49749,
+   "lng": 19.06276
   },
   {
    "id": "8qbsan2",
@@ -1057,7 +1114,9 @@
    "verdict": "패스",
    "note": "\"마이유럽 제휴처\" 글이라 광고. 근거로 쓰지 않음.",
    "url": "https://www.instagram.com/p/Df_ucolEcd7/",
-   "q": "Apostolok étterem, Budapest"
+   "q": "Apostolok étterem, Budapest",
+   "lat": 47.49308,
+   "lng": 19.053689
   },
   {
    "id": "ouua7r4",
@@ -1067,7 +1126,9 @@
    "verdict": "선택",
    "note": "한국인 인스타 근거 없음. 야외탕은 겨울에도 열린다는 외국 가이드 근거.",
    "url": "https://hungaryunlocked.com/ko/budapest-winter-thermal-baths-local-guide-snow/",
-   "q": "Széchenyi gyógyfürdő, Budapest"
+   "q": "Széchenyi gyógyfürdő, Budapest",
+   "lat": 47.51861,
+   "lng": 19.08194
   },
   {
    "id": "t3xcfcr",
@@ -1075,9 +1136,11 @@
    "city": "부다페스트",
    "kind": "체험",
    "verdict": "선택",
-   "note": "유람선 야경 사진 2건 있지만 회사·만족도는 알 수 없음. 레젠다에 한국어 설명 옵션 상품이 있음.",
+   "note": "유람선 야경 사진 2건 있지만 회사·만족도는 알 수 없음. 레젠다에 한국어 설명 옵션 상품이 있음. 지도 핀은 비가도 광장 근처예요. 선착장은 Jane Haining rakpart 7번 독(7. kikötő).",
    "url": "https://experiences.myrealtrip.com/products/3424969",
-   "q": "Legenda City Cruises, Budapest"
+   "q": "Legenda City Cruises, Budapest",
+   "lat": 47.49589,
+   "lng": 19.04946
   },
   {
    "id": "xwn2w8r",
@@ -1087,7 +1150,9 @@
    "verdict": "선택",
    "note": "한국인 인스타 근거 없음.",
    "url": "",
-   "q": "Szimpla Kert, Budapest"
+   "q": "Szimpla Kert, Budapest",
+   "lat": 47.496961,
+   "lng": 19.063272
   }
  ],
  "tours": [
