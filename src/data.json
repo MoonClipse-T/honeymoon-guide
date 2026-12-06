@@ -412,6 +412,50 @@
    ]
   }
  ],
+ "stays": [
+  {
+   "id": "s1",
+   "name": "유니타스 호텔 (Unitas Hotel)",
+   "city": "프라하",
+   "nights": "12.12 ~ 12.15 (3박)",
+   "addr": "Bartolomějská 308/9, 110 00 Praha 1, Czech Republic",
+   "ko": "체코 프라하 1구 바르톨로몌이스카 9",
+   "checkin": "예약 바우처 확인",
+   "phone": "",
+   "access": "공항에서 59번 버스 → 나드라지 벨레슬라빈역에서 지하철 A선 → 무스텍역에서 B선 환승 → 나로드니 트르지다역 하차, 걸어서 약 5분. Bolt로는 약 30분.",
+   "note": "노션에는 'Na Perštýně 344/5'로 적혀 있지만, 프라하 관광청·Booking.com 등 공식 표기는 'Bartolomějská 308/9'예요. 노션 핀 좌표가 같은 블록이라 같은 건물의 다른 쪽 골목일 가능성이 크지만 확인은 못 했어요. 택시에는 공식 주소를 보여 주고, 예약 바우처 주소와 한 번 맞춰 보세요. 같은 주소에 'Unitas Residence'라는 다른 숙소도 있으니 체크인 때 예약 이름을 확인하세요.",
+   "map": "https://www.google.com/maps/search/?api=1&query=50.08278,14.41871",
+   "url": "https://www.prague.eu/en/object/accommodation/818/unitas"
+  },
+  {
+   "id": "s2",
+   "name": "Hallstatt Hideaway (성인 전용)",
+   "city": "할슈타트",
+   "nights": "12.15 ~ 12.16 (1박)",
+   "addr": "Dr.-Friedrich-Morton-Weg 24, 4830 Hallstatt, Austria",
+   "ko": "오스트리아 할슈타트 닥터 프리드리히 모르톤 길 24",
+   "checkin": "체크인 14:00~22:00 / 체크아웃 11:00까지 (예약 사이트 기준)",
+   "phone": "",
+   "access": "납골당(Beinhaus) 근처 언덕 쪽. 숙소 주차장은 없고 근처 유료 주차장을 써요. 개인 차량은 어디까지 들어오는지 숙소에 먼저 물어보세요.",
+   "note": "비대면 체크인이 가능하다고 나와요. 열쇠 받는 방법은 예약 사이트에 안 나와 있어서 출발 전에 숙소에 메시지로 물어보세요.",
+   "map": "https://www.google.com/maps/search/?api=1&query=47.56095,13.64775",
+   "url": "https://www.booking.com/hotel/at/hallstatt-hideaway.en-gb.html"
+  },
+  {
+   "id": "s3",
+   "name": "실버 크라운 호텔 & 레지던스 (Silver Crown Hotel & Residence, Palace Quarter)",
+   "city": "부다페스트",
+   "nights": "12.16 ~ 12.19 (3박)",
+   "addr": "Szentkirályi utca 4, 1088 Budapest, Hungary",
+   "ko": "헝가리 부다페스트 8구 센트키라이 거리 4",
+   "checkin": "예약 바우처 확인",
+   "phone": "+36 20 556 2927 (여행 사이트 표기, 미확인)",
+   "access": "켈레티역에서 지하철 M4로 칼빈 광장(Kálvin tér) 하차 후 걸어서 약 5분, 또는 Bolt. 도하니 거리 유대교 회당에서 걸어서 가까워요.",
+   "note": "예전 이름이 'Cherry Apartments / Cherry Residence'라서 지도·예약 사이트에 옛 이름으로 나올 수 있어요. 16일 밤늦게 도착하면 늦은 체크인을 미리 알려 두세요.",
+   "map": "https://www.google.com/maps/search/?api=1&query=47.4946,19.06474",
+   "url": "https://www.booking.com/hotel/hu/cherry-apartments.html"
+  }
+ ],
  "quests": [
   {
    "id": "q2",

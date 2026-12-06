@@ -407,7 +407,7 @@ var NODES=[
   {city:"부다페스트",label:"부다페스트",date:"12.16–19",fx:.9}
 ];
 var TABS=[
-  {k:"days",l:"일정"},{k:"guide",l:"여행 준비 A–Z"},{k:"quests",l:"예약 퀘스트"},{k:"places",l:"장소·맛집"},{k:"tours",l:"투어·여행사"},
+  {k:"days",l:"일정"},{k:"stays",l:"숙소"},{k:"guide",l:"여행 준비 A–Z"},{k:"quests",l:"예약 퀘스트"},{k:"places",l:"장소·맛집"},{k:"tours",l:"투어·여행사"},
   {k:"tips",l:"현지 꿀팁"},{k:"budget",l:"예산"},{k:"fixes",l:"점검"}
 ];
 var SEL_CITY=CITIES.concat(["공통"]);
@@ -419,6 +419,7 @@ var SCHEMA={
   tours:[{k:"name",l:"업체·상품",t:"text"},{k:"cat",l:"분류",t:"select",o:["한국 플랫폼","한인 투어사","글로벌 플랫폼","현지 업체","허니문 패키지"]},{k:"pick",l:"판정",t:"select",o:["1순위","대안","참고","비추천"]},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"leg",l:"구간·용도",t:"text"},{k:"price",l:"가격",t:"text"},{k:"drop",l:"할슈타트 하차",t:"text"},{k:"ko",l:"한국어",t:"text"},{k:"rating",l:"평점·후기",t:"text"},{k:"cancel",l:"취소 규정",t:"text"},{k:"note",l:"메모",t:"textarea"},{k:"url",l:"링크",t:"url"}],
   tips:[{k:"src",l:"출처 종류",t:"select",o:["유튜브","인스타그램","블로그","커뮤니티"]},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"title",l:"제목",t:"text"},{k:"body",l:"내용",t:"textarea"},{k:"url",l:"링크",t:"url"}],
   guide:[{k:"cat",l:"분류",t:"select",o:GUIDE_CATS},{k:"title",l:"제목",t:"text"},{k:"body",l:"내용",t:"textarea"},{k:"links",l:"참고한 사이트 (한 줄에 하나씩, 이름 | 주소)",t:"links"}],
+  stays:[{k:"name",l:"숙소 이름",t:"text"},{k:"city",l:"도시",t:"select",o:SEL_CITY},{k:"nights",l:"묵는 날",t:"text"},{k:"addr",l:"정확한 주소",t:"text"},{k:"ko",l:"한글 주소",t:"text"},{k:"checkin",l:"체크인·아웃",t:"text"},{k:"phone",l:"전화",t:"text"},{k:"access",l:"가는 법",t:"textarea"},{k:"note",l:"메모",t:"textarea"},{k:"map",l:"지도 링크",t:"url"},{k:"url",l:"예약 페이지",t:"url"}],
   fixes:[{k:"sev",l:"구분",t:"select",o:["수정","보완","확인"]},{k:"title",l:"제목",t:"text"},{k:"body",l:"내용",t:"textarea"},{k:"url",l:"근거 링크",t:"url"}],
   budget:[{k:"name",l:"항목",t:"text"},{k:"cat",l:"분류",t:"select",o:["항공","숙소","교통","투어·입장","식사","기타"]},{k:"status",l:"상태",t:"select",o:["결제완료","예상"]},{k:"krw",l:"금액(원)",t:"number"},{k:"note",l:"메모",t:"text"}]
 };
@@ -430,7 +431,7 @@ var draft=lsGet();
 if(draft&&draft.pending&&draft.pending===S.meta.updated){lsSet(null);draft=null}
 var showDraftBanner=!!(draft&&draft.state&&draft.n>0);
 
-S.checks=S.checks||{};
+S.checks=S.checks||{};S.stays=S.stays||[];
 var curDay="",dayEnter=true;
 function dowOf(s){var d=parseD(s);return d?DOW[d.getDay()]:""}
 function pickDay(L){
@@ -450,7 +451,7 @@ function uid(){return Math.random().toString(36).slice(2,9)}
 function hay(o){return JSON.stringify(o).toLowerCase()}
 function match(o){
   if(q&&hay(o).indexOf(q)<0)return false;
-  if(city&&(tab!=="budget"&&tab!=="fixes"&&tab!=="quests"&&tab!=="guide")){var c=o.city||"";if(c!==city&&hay(o).indexOf(city.toLowerCase())<0)return false}
+  if(city&&(tab!=="budget"&&tab!=="fixes"&&tab!=="stays"&&tab!=="quests"&&tab!=="guide")){var c=o.city||"";if(c!==city&&hay(o).indexOf(city.toLowerCase())<0)return false}
   return true;
 }
 function countFor(k){var list=S[k]||[];var saved=tab;tab=k;var n=list.filter(match).length;tab=saved;return n}
@@ -667,6 +668,22 @@ function renderTab(){
     });
     return hg;
   }
+  if(tab==="stays"){
+    var hs=top("예약한 숙소 3곳의 정확한 주소예요. 택시·Bolt 기사에게는 주소 줄을 그대로 보여 주거나 지도 버튼을 누르세요.","");
+    if(!L.length&&locked)return hs+empty();
+    hs+='<div class="grid" data-sort="stays">';
+    L.forEach(function(s){
+      var mu=s.map||(s.addr?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.addr):"");
+      hs+='<article class="card" data-key="'+esc(s.id)+'"><div class="meta">'+cityDot(s.city,"stays",s.id)+ctl("stays",s.id)+'</div>'+ed("stays",s.id,"name",s.name,{tag:"h3",ph:"숙소 이름"})+'<dl class="kv">';
+      [["nights","묵는 날"],["addr","주소"],["ko","한글"],["checkin","체크인"],["phone","전화"]].forEach(function(f){if(s[f[0]]||!locked)hs+='<dt>'+f[1]+'</dt>'+ed("stays",s.id,f[0],s[f[0]],{tag:"dd",ph:"-"})});
+      hs+='</dl>';
+      if(s.addr)hs+='<button type="button" class="chip" data-act="copyaddr" data-addr="'+esc(s.addr)+'">주소 복사</button> ';
+      hs+=ed("stays",s.id,"access",s.access,{tag:"p",multi:true,ph:"가는 법"})+ed("stays",s.id,"note",s.note,{tag:"p",multi:true,ph:"메모"});
+      hs+=link(mu,"구글 지도 열기")+' '+link(s.url,"예약 페이지")+'</article>';
+    });
+    hs+=addCard("stays","숙소 추가")+'</div>';
+    return hs;
+  }
   if(tab==="fixes"){
     var h6=top("12월 6일에 노션 자료와 공식 사이트를 다시 맞대어 보고 고친 곳(수정), 더한 곳(보완), 다시 확인한 곳(확인)을 정리했어요.","");
     if(!L.length&&locked)return h6+empty();
@@ -855,6 +872,7 @@ document.addEventListener("click",function(e){
   if(a==="day"){var id=b.getAttribute("data-id");if(id&&id!==curDay){curDay=id;dayEnter=true;render()}}
   else if(a==="ck"){tickStop(b.getAttribute("data-key"))}
   else if(a==="lock"){locked=!locked;try{localStorage.setItem("hm-lock",locked?"1":"")}catch(e2){}pendingDel=null;render();toast(locked?"읽기 모드예요. 실수로 고칠 일이 없어요":"편집 모드예요. 글자를 누르면 바로 고쳐져요")}
+  else if(a==="copyaddr"){var ad=b.getAttribute("data-addr");try{navigator.clipboard.writeText(ad).then(function(){toast("주소를 복사했어요")},function(){toast(ad)})}catch(e4){toast(ad)}}
   else if(a==="hint-x"){try{localStorage.setItem("hm-hint","1")}catch(e3){}var hh=$(".hint");if(hh)hh.remove()}
   else if(a==="open"){openForm(b.getAttribute("data-col"),b.getAttribute("data-id"))}
   else if(a==="close"){closeForm()}
