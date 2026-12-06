@@ -1261,15 +1261,15 @@ function vTry(pass){var V=S.meta.vault;return vDerive(pass,b64d(V.salt)).then(fu
 function vSaved(){var s="";try{s=localStorage.getItem(VAULT_LS)||""}catch(e){}return s}
 function vQuiet(){if(vKey)return Promise.resolve(vKey);if(!S.meta.vault||!vSaved())return Promise.reject(0);return vTry(vSaved()).catch(function(e){try{localStorage.removeItem(VAULT_LS)}catch(e2){}throw e})}
 function vUnlock(){return vQuiet().catch(function(){return new Promise(vaultForm)})}
-function vaultForm(res,rej){
+function vaultForm(res,rej,start){
   var make=!S.meta.vault,old=$("#vmodal");if(old)old.remove();
   var f='<div class="modal" id="vmodal" style="z-index:40"><div class="win" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="win-h" id="vt">'+(make?"첨부 비밀번호 만들기":"첨부 비밀번호")+'</div><div class="win-b" style="overflow:auto"><form id="vf">'+
     (make?'<p style="margin:0 0 12px;line-height:1.6">이 저장소는 <b>공개</b>라서 누구나 파일을 내려받을 수 있어요. 그래서 사진·파일은 이 비밀번호로 <b>암호화</b>해서 올려요. 비밀번호를 모르면 아무도 열어 볼 수 없어요.</p><p style="margin:0 0 12px;line-height:1.6;font-size:13.5px;color:var(--muted)">함께 짜는 분께도 같은 비밀번호를 알려 주세요. <b>잊으면 되찾을 방법이 없어요.</b> 한 기기에서 한 번 넣으면 그 브라우저가 기억해요.</p>'
-         :'<p style="margin:0 0 12px;line-height:1.6">첨부한 사진·파일은 암호화돼 있어요. 처음 만들 때 정한 비밀번호를 넣어 주세요. 이 브라우저가 기억해서 다음부터는 묻지 않아요.</p>')+
+         :'<p style="margin:0 0 12px;line-height:1.6">'+(start?'반가워요. 사진·파일을 보고 올리려면 <b>처음 한 번만</b> 비밀번호를 넣어 주세요. 이 브라우저가 기억해서 다음부터는 묻지 않아요.':'첨부한 사진·파일은 암호화돼 있어요. 처음 만들 때 정한 비밀번호를 넣어 주세요. 이 브라우저가 기억해서 다음부터는 묻지 않아요.')+'</p>')+
     '<label class="fld" for="vp">비밀번호<input id="vp" type="password" autocomplete="'+(make?"new-password":"current-password")+'" minlength="6" required></label>'+
     (make?'<label class="fld" for="vp2">한 번 더<input id="vp2" type="password" autocomplete="new-password" minlength="6" required></label>':'')+
     '<p id="verr" class="att-err" hidden></p>'+
-    '<div class="form-act"><button class="btn ghost" type="button" data-v="cancel">취소</button><button class="btn red" type="submit">'+(make?"만들기":"열기")+'</button></div></form></div></div></div>';
+    '<div class="form-act"><button class="btn ghost" type="button" data-v="cancel">'+(start?"나중에":"취소")+'</button><button class="btn red" type="submit">'+(make?"만들기":start?"확인":"열기")+'</button></div></form></div></div></div>';
   document.body.insertAdjacentHTML("beforeend",f);
   var m=$("#vmodal"),err=$("#verr"),bt=m.querySelector("[type=submit]");$("#vp").focus();
   var bad=function(s){err.textContent=s;err.hidden=false;bt.disabled=false};
@@ -1284,6 +1284,13 @@ function vaultForm(res,rej){
         S.meta.vault={salt:b64e(salt),check:b64e(c)};vKey=k;try{localStorage.setItem(VAULT_LS,pw)}catch(e2){}markDirty();m.remove();res(k)})}).catch(function(){bad("이 브라우저에서는 암호화를 쓸 수 없어요")});
     }else vTry(pw).then(function(k){m.remove();res(k)}).catch(function(){bad("비밀번호가 맞지 않아요")});
   });
+}
+function vStartup(){
+  if(!GH||!S.meta.vault||vKey)return;
+  if(vSaved()){vQuiet().catch(function(){vStartup()});return}
+  var sk="";try{sk=sessionStorage.getItem("hm-vault-skip")||""}catch(e){}
+  if(sk||$("#modal")||$("#vmodal"))return;
+  new Promise(function(res,rej){vaultForm(res,rej,true)}).then(function(){toast("확인했어요. 이제 사진·파일을 바로 보고 올릴 수 있어요");render()}).catch(function(){try{sessionStorage.setItem("hm-vault-skip","1")}catch(e){}});
 }
 function attPrep(f){
   var type=f.type||"application/octet-stream",name=f.name||"file";
@@ -1413,6 +1420,7 @@ function ghLoad(){
       var dr=lsGet();if(dr&&dr.pending&&dr.pending===S.meta.updated)lsSet(null);
       render();
     }
+    vStartup();
   }).catch(function(){});
 }
 function ghTokenForm(after){
