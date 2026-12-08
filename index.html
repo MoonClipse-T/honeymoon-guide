@@ -1559,8 +1559,9 @@ function ghTokenForm(after){
 /* ---------- AI 검색: 찾아서 바로 추가 ----------
    claude.ai에서 열면 claude.ai의 Claude(sample)를 쓰고, GitHub 사이트에서는 Anthropic API 키로 웹 검색까지 해요. */
 var AI_KEY="hm-ai-key",AI_MODEL="claude-opus-5-5",AI_SDK="https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.13.0/+esm";
-var aiRes=[],aiBusy=null,aiLast="";
+var aiRes=[],aiBusy=null,aiLast="",aiNoWeb=false;
 function aiKey(){try{return localStorage.getItem(AI_KEY)||""}catch(e){return ""}}
+function aiProv(){return /^AIza/.test(aiKey())?"gemini":"claude"}
 function aiMode(){if(GH)return "api";if(window.claude&&window.claude.use)return "sample";return ""}
 var AI_KINDS=["관광","식당","맥주","카페","온천","체험","교통"];
 var AI_TOOL={name:"suggest",description:"찾은 결과를 사용자 화면에 카드로 보여 줘요. 사용자가 카드마다 '추가'를 눌러 여행 사이트에 넣어요. 결과를 다 모은 뒤 한 번만 부르세요.",
@@ -1580,10 +1581,15 @@ function aiContext(){
   return "여행: 한국인 신혼부부, 2026년 12월 12일~19일. 프라하(12~14일, 14일 드레스덴 당일치기), 체스키크룸로프(15일 점심), 할슈타트(15일 1박, 고사우 경유), 빈(16일 경유), 부다페스트(16~19일). 오늘은 "+new Date().toISOString().slice(0,10)+"이에요.\n"+
     "이미 사이트에 있는 장소(다시 제안하지 마세요): "+pl+"\n이미 있는 준비물: "+pk;
 }
-function aiSystem(web){
+function aiSystem(web,json){
   return "당신은 이 부부의 신혼여행 사이트에 넣을 항목을 찾아 주는 도우미예요.\n"+aiContext()+"\n\n"+
     (web?"요청을 웹에서 검색해 12월에 실제로 열거나 쓸 수 있는지 확인하고, 공식 사이트나 믿을 만한 출처를 우선하세요. ":"웹 검색은 못 하니 알고 있는 내용으로만 답하고, 운영 시간·가격은 '출발 전에 확인'이라고 적으세요. 확실하지 않은 주소(url)는 비워 두세요. ")+
-    "결과는 반드시 suggest 도구를 한 번 불러 3~8개로 보여 주세요. 요청과 맞지 않거나 문 닫은 곳은 넣지 마세요. 그다음엔 한 문장으로만 마무리하세요.";
+    (json?"결과는 3~8개를 아래 모양의 JSON 하나로만 답하세요. 앞뒤에 다른 글은 쓰지 마세요.\n"+
+      '{"items":[{"type":"place|packing|quest","name":"","city":"'+SEL_CITY.join("|")+'","kind":"'+AI_KINDS.join("|")+'","cat":"'+PACK_CATS.join("|")+'","note":"","url":"","q":""}]}\n'+
+      "type: place=장소·식당·카페, packing=준비물, quest=예약·확인할 일. name: 장소 이름(현지 표기) 또는 준비물·할 일 한 줄. city·kind·q는 place일 때, cat은 packing일 때만. "+
+      "note: 한국어 해요체 1~3문장(왜 좋은지, 12월 운영 시간·가격·예약 필요 여부, 확실하지 않으면 그렇다고). url: 근거로 쓴 https 주소, 없으면 빈 문자열. q: 구글 지도 검색어 '이름, 주소, 도시'. "
+      :"결과는 반드시 suggest 도구를 한 번 불러 3~8개로 보여 주세요. 그다음엔 한 문장으로만 마무리하세요. ")+
+    "요청과 맞지 않거나 문 닫은 곳은 넣지 마세요.";
 }
 function aiOpen(){
   closeForm();
@@ -1594,7 +1600,7 @@ function aiOpen(){
   f+='<form class="ai-form" id="aif"><input id="aiq" type="search" enterkeyhint="search" autocomplete="off" placeholder="예) 부다페스트 굴라쉬 맛집, 할슈타트 겨울 준비물" value="'+esc(aiLast)+'"><button class="btn red" type="submit" id="aigo">찾기</button></form>';
   f+='<div class="ai-ex">';["프라하 트르들로 말고 현지 디저트 카페","빈 경유 때 짐 맡기는 곳","부다페스트 야경 크루즈 예약할 일","할슈타트 눈길 준비물"].forEach(function(x){f+='<button type="button" data-ex="'+esc(x)+'">'+esc(x)+'</button>'});f+='</div>';
   f+='<p class="ai-st" id="aist" role="status"></p><ul class="ai-list" id="ail"></ul>';
-  f+='<p class="ai-foot">'+(mode==="api"?'웹 검색은 Anthropic API 키로 해요. 한 번 찾을 때마다 Anthropic 계정에 요금이 붙어요(claude.ai 구독과 별개). <button type="button" id="ai-key">API 키 바꾸기·지우기</button>':'claude.ai의 Claude가 찾아 줘요. 여기서는 웹 검색을 못 해서 알고 있는 정보로만 답하니 운영 시간·가격은 꼭 다시 확인하세요.')+'</p>';
+  f+='<p class="ai-foot">'+(mode==="api"?(aiProv()==="gemini"?'구글 Gemini 무료 키로 구글 검색까지 해서 찾아요. 무료 한도를 넘거나 검색이 막히면 검색 없이 답해요.':'Claude API 키로 웹 검색을 해요. 한 번 찾을 때마다 Anthropic 계정에 요금이 붙어요(claude.ai 구독과 별개).')+' <button type="button" id="ai-key">API 키 바꾸기·지우기</button>':'claude.ai의 Claude가 찾아 줘요. 여기서는 웹 검색을 못 해서 알고 있는 정보로만 답하니 운영 시간·가격은 꼭 다시 확인하세요.')+'</p>';
   f+='<div class="form-act"><button class="btn ghost" type="button" data-act="close">닫기</button></div></div></div></div>';
   document.body.insertAdjacentHTML("beforeend",f);
   var inp=$("#aiq");inp.focus();
@@ -1606,9 +1612,11 @@ function aiOpen(){
 function aiKeyForm(){
   closeForm();var has=!!aiKey();
   var f='<div class="modal" id="modal"><div class="win" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="win-h" id="mt">AI 검색 켜기</div><div class="win-b"><form id="akf">'+
-    '<p style="margin:0 0 12px;line-height:1.6">GitHub 사이트에서는 claude.ai 로그인을 쓸 수 없어서, <b>Anthropic API 키</b>로 Claude를 불러요. 키는 이 기기 브라우저에만 저장되고 GitHub에는 올라가지 않아요.</p>'+
-    '<ol style="margin:0 0 12px;padding-left:20px;line-height:1.7"><li><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console 키 페이지</a>에 로그인해요 (claude.ai와 따로 결제돼요).</li><li>Billing에서 크레딧을 조금 충전하고, 월 사용 한도를 걸어 두면 안심이에요.</li><li>Create Key로 만든 키(sk-ant-…)를 아래에 붙여 넣어요.</li></ol>'+
-    '<label class="fld" for="akk">API 키<input id="akk" type="password" autocomplete="off" placeholder="'+(has?"저장된 키가 있어요 (바꾸려면 새로 입력)":"sk-ant-…")+'"></label>'+
+    '<p style="margin:0 0 12px;line-height:1.6">AI 검색은 API 키로 AI를 불러요. 키는 이 기기 브라우저에만 저장되고 GitHub에는 올라가지 않아요.</p>'+
+    '<p style="margin:0 0 6px;font-weight:700">무료: 구글 Gemini 키</p>'+
+    '<ol style="margin:0 0 12px;padding-left:20px;line-height:1.7"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio 키 페이지</a>에 구글 계정으로 로그인해요.</li><li><b>Create API key</b>를 눌러 만든 키(AIza…)를 아래에 붙여 넣어요. 결제 정보를 넣지 않으면 무료 등급이라 돈이 나가지 않아요.</li></ol>'+
+    '<p style="margin:0 0 12px;line-height:1.6;font-size:13.5px;color:var(--muted)">지도에 쓰는 구글 키와는 다른 키예요. 유료 Claude 키(sk-ant-…)를 넣어도 돼요.</p>'+
+    '<label class="fld" for="akk">API 키<input id="akk" type="password" autocomplete="off" placeholder="'+(has?"저장된 키가 있어요 (바꾸려면 새로 입력)":"AIza… 또는 sk-ant-…")+'"></label>'+
     '<div class="form-act">'+(has?'<button class="btn ghost" type="button" id="akk-del">키 지우기</button>':'')+'<button class="btn ghost" type="button" data-act="close">취소</button><button class="btn red" type="submit">저장하고 계속</button></div></form></div></div></div>';
   document.body.insertAdjacentHTML("beforeend",f);$("#akk").focus();
   var del=$("#akk-del");if(del)del.addEventListener("click",function(){try{localStorage.removeItem(AI_KEY)}catch(e){}closeForm();toast("이 기기에서 API 키를 지웠어요")});
@@ -1642,12 +1650,12 @@ function aiAdd(i,btn){
   toast((r.type==="place"?"장소·맛집":r.type==="packing"?"준비물":"예약 퀘스트")+" 탭에 넣었어요. 저장하기를 누르면 같이 쓰는 분도 봐요");
 }
 function aiRun(text){
-  text=(text||"").trim();if(!text||aiBusy)return;aiLast=text;aiRes=[];aiShow("");
+  text=(text||"").trim();if(!text||aiBusy)return;aiLast=text;aiRes=[];aiNoWeb=aiMode()!=="api";aiShow("");
   var go=$("#aigo");if(go)go.disabled=true;
   var t0=Date.now(),tick=setInterval(function(){aiStatus((aiMode()==="api"?"웹에서 찾는 중… ":"찾는 중… ")+Math.round((Date.now()-t0)/1000)+"초")},1000);
   aiStatus(aiMode()==="api"?"웹에서 찾는 중…":"찾는 중…");
-  aiBusy=(aiMode()==="api"?aiViaApi(text):aiViaSample(text)).then(function(){
-    aiShow(aiRes.length?"찾은 결과 "+aiRes.length+"개예요. 넣고 싶은 것만 추가를 누르세요.":"맞는 결과를 못 찾았어요. 조금 다르게 물어봐 주세요.");
+  aiBusy=(aiMode()!=="api"?aiViaSample(text):aiProv()==="gemini"?aiViaGemini(text):aiViaApi(text)).then(function(){
+    aiShow(aiRes.length?"찾은 결과 "+aiRes.length+"개예요. "+(aiNoWeb?"웹 검색 없이 AI가 알고 있는 정보로 찾았으니 운영 시간·가격은 꼭 확인하세요. ":"")+"넣고 싶은 것만 추가를 누르세요.":"맞는 결과를 못 찾았어요. 조금 다르게 물어봐 주세요.");
   }).catch(function(e){aiStatus(aiErr(e),true)}).then(function(){clearInterval(tick);aiBusy=null;var g=$("#aigo");if(g)g.disabled=false});
 }
 var aiSdk=null;
@@ -1683,6 +1691,45 @@ function aiViaApi(text){
       throw e;
     });
   },function(){throw {aiMsg:"AI 검색 프로그램을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."}});
+}
+/* 구글 Gemini: 무료 등급에서 구글 검색이 되는 모델부터 차례로 시도 */
+var GEM_API="https://generativelanguage.googleapis.com/v1beta/models/";
+var GEM_TRY=[["gemini-2.5-flash",true],["gemini-flash-latest",true],["gemini-flash-latest",false]];
+function aiViaGemini(text){
+  var i=0,last=null;
+  var next=function(){
+    if(i>=GEM_TRY.length)return Promise.reject(last||{aiMsg:"Gemini가 답하지 않았어요. 잠시 뒤 다시 해 주세요."});
+    var m=GEM_TRY[i][0],web=GEM_TRY[i][1];i++;
+    var body={systemInstruction:{parts:[{text:aiSystem(web,true)}]},contents:[{role:"user",parts:[{text:text}]}]};
+    if(web)body.tools=[{google_search:{}}];
+    return fetch(GEM_API+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":aiKey()},body:JSON.stringify(body)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+        if(r.ok){
+          var c=j.candidates&&j.candidates[0],parts=c&&c.content&&c.content.parts||[];
+          var out=parts.map(function(x){return x.text||""}).join("");
+          var obj=aiJson(out);
+          if(!obj){if(c&&c.finishReason&&c.finishReason!=="STOP")throw {aiMsg:"Gemini가 이 요청에는 답하지 않았어요. 다르게 물어봐 주세요."};throw {aiMsg:"결과를 읽지 못했어요. 한 번 더 눌러 주세요."}}
+          if(!web)aiNoWeb=true;
+          aiCollect(obj.items||obj);return;
+        }
+        var e=j.error||{},msg=String(e.message||""),st=String(e.status||"");
+        if(/API key not valid|API_KEY_INVALID/i.test(msg)||(r.status===400&&/api key/i.test(msg))){try{localStorage.removeItem(AI_KEY)}catch(x){}throw {aiMsg:"구글 API 키가 맞지 않아요. 닫고 AI 검색을 다시 눌러 키를 새로 넣어 주세요."}}
+        if(r.status===403){try{localStorage.removeItem(AI_KEY)}catch(x){}throw {aiMsg:"이 키로는 Gemini를 쓸 수 없어요. Google AI Studio에서 만든 키인지 확인해 주세요. ("+msg.slice(0,100)+")"}}
+        // 모델이 없거나, 무료 등급에서 검색이 막혔거나, 한도에 걸리면 다음 방법으로
+        last=r.status===429?{aiMsg:"무료 사용 한도에 걸렸어요. 1분쯤 뒤에 다시 해 주세요. 하루 한도라면 내일 풀려요."}:{aiMsg:"Gemini 오류 ("+r.status+" "+st+"): "+msg.slice(0,140)};
+        if(r.status===404||r.status===400||r.status===429)return next();
+        throw last;
+      })},function(){throw {aiMsg:"구글 AI에 연결하지 못했어요. 인터넷 연결을 확인해 주세요."}});
+  };
+  return next();
+}
+function aiJson(s){
+  s=String(s||"").replace(/```(?:json)?/gi,"");
+  var a=s.indexOf("{"),b=s.lastIndexOf("}");
+  if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(e){}}
+  a=s.indexOf("[");b=s.lastIndexOf("]");
+  if(a>=0&&b>a){try{return {items:JSON.parse(s.slice(a,b+1))}}catch(e){}}
+  return null;
 }
 function aiViaSample(text){
   return window.claude.use("sample").then(function(sample){
