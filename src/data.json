@@ -3,7 +3,7 @@
   "title": "두 사람의 크리스마스 원정",
   "sub": "한국인 인스타 후기로 다시 짠, 프라하에서 부다페스트까지 8박 9일 신혼여행",
   "start": "2026-12-12",
-  "updated": "2026-12-10T14:49:42.473Z",
+  "updated": "2026-12-10T14:51:11.778Z",
   "gmapsKey": "AIzaSyDkrME_VMaxxKW9070ifibnAllLHhAeSjU",
   "gmlist": "https://maps.app.goo.gl/zpm915TmjHoSmVdM8",
   "vault": {
@@ -2147,7 +2147,7 @@
    "text": "해외결제 카드 2장 이상 (서로 다른 브랜드)",
    "note": "트래블카드 + 신용카드. 한 장을 잃어버려도 쓸 수 있게 나눠 보관해요.",
    "url": "",
-   "done": false
+   "done": true
   },
   {
    "id": "p77wq9v",
@@ -2294,14 +2294,6 @@
    "done": false
   },
   {
-   "id": "pqgwg5z",
-   "cat": "전자기기",
-   "text": "E·F 겸용 어댑터 1개 (선택)",
-   "note": "체코 콘센트는 가운데 접지 핀이 튀어나온 E타입이에요. 굵은 접지 플러그(드라이기 등)에 핀 구멍이 없으면 안 꽂혀요. 2핀 충전기만 쓰면 필요 없어요.",
-   "url": "https://www.viewfromprague.com/sockets-plugs-and-adapters-in-czech-republic/",
-   "done": false
-  },
-  {
    "id": "p5kfwat",
    "cat": "전자기기",
    "text": "보조배터리 (기내에 들고 타기)",
@@ -2323,7 +2315,7 @@
    "text": "상비약 (감기약·진통제·소화제·밴드)",
    "note": "",
    "url": "",
-   "done": false
+   "done": true
   },
   {
    "id": "pti2m4x",
@@ -2331,7 +2323,7 @@
    "text": "립밤·핸드크림·보습제",
    "note": "겨울 유럽은 실내 난방 때문에 많이 건조해요.",
    "url": "",
-   "done": false
+   "done": true
   },
   {
    "id": "p1fmlhr",
@@ -2371,7 +2363,7 @@
    "text": "장바구니·에코백",
    "note": "마트 비닐봉투는 돈을 받아요.",
    "url": "",
-   "done": false
+   "done": true
   },
   {
    "id": "pjx0orh",
